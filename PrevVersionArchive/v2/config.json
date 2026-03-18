@@ -1,0 +1,181 @@
+{
+  "version": 1,
+  "groupTitle": "EPSTEIN NETWORK",
+  "nodeNames": {
+    "0": "INFLUENCE",
+    "1": "CONNECTIONS",
+    "2": "PARTNERS",
+    "3": "FINANCES",
+    "4": "SCANDALS",
+    "5": "EPSTEIN",
+    "6": "POWER PLAY",
+    "7": "MEDIA LINK",
+    "8": "POLITICAL",
+    "9": "SEX TRAFFICK",
+    "10": "ISLAND",
+    "11": "DOCUMENTS",
+    "12": "CLIENTELE",
+    "13": "ACQUAINTANCES",
+    "14": "SOCIAL CIRCLE",
+    "15": "LITIGATION",
+    "16": "SUPPORTERS",
+    "17": "ENEMIES",
+    "18": "FUNDING",
+    "19": "ACCOUNTS",
+    "20": "TRANSACTIONS",
+    "21": "INVESTMENTS",
+    "22": "CHARITIES",
+    "23": "EXPOSURES",
+    "24": "INVESTIGATIONS",
+    "25": "ALLEGATIONS",
+    "26": "TESTIMONIES",
+    "27": "REVELATIONS",
+    "28": "RUMORS",
+    "29": "NETWORKS",
+    "30": "EX-ASSOCIATES",
+    "31": "DOCUMENTARY",
+    "32": "DEPTH CHART",
+    "33": "RESEARCH",
+    "34": "RESPONSE",
+    "35": "PUBLIC IMAGE"
+  },
+  "highlight": {
+    "enabled": true,
+    "alpha": 0.28,
+    "endUpOffset": 0.03,
+    "endFwdOffset": 0.01,
+    "startFwdOffset": 0.02
+  },
+  "labels": {
+    "baseScaleMin": 0.09,
+    "baseScaleMax": 0.22,
+    "baseScaleMul": 1,
+    "branchScaleMul": 0.62,
+    "branchScaleMin": 0.055,
+    "branchScaleMax": 0.14
+  },
+  "branchLayout": {
+    "branchesPerParent": 6,
+    "spreadDeg": 26,
+    "rMin": 1.4,
+    "rMax": 3.8
+  },
+  "layout": {
+    "polygon": "auto",
+    "spreadDeg": 26,
+    "rMin": 1.4,
+    "rMax": 3.8,
+    "polygonRadius": 5
+  },
+  "camera": {
+    "maxDist": 120,
+    "exitFocusDist": 60,
+    "motherZoom": 45,
+    "initYaw": 0.45,
+    "initPitch": 0.55,
+    "initDist": 16,
+    "spinSpeed": 0.15,
+    "pitchSway": 0.03,
+    "flyDuration": 0.85,
+    "camOffsetX": 0,
+    "camOffsetY": 0,
+    "camOffsetZ": 0
+  },
+  "fred_api_key": "d5ad3a6ea3ae3377ba3be83811e92c92",
+  "ecos_api_key": "",
+  "auto_update": {
+    "economy_interval_min": 30,
+    "news_interval_min": 10
+  },
+  "clusters": [
+    {
+      "id": "economy",
+      "title": "ECONOMIC MAP",
+      "dataFile": "economy.json",
+      "centerColor": [
+        1,
+        0.2,
+        0.2
+      ],
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "autoOffset": false,
+      "liveReload": false,
+      "autoFetchScript": "",
+      "polygon": "auto",
+      "polygonRadius": 5
+    },
+    {
+      "id": "news",
+      "title": "NEWS MAP",
+      "dataFile": "news.json",
+      "centerColor": [
+        0.65,
+        0.2,
+        0.85
+      ],
+      "offset": "auto",
+      "autoOffset": true,
+      "liveReload": true,
+      "autoFetchScript": "fetch_news.py",
+      "polygon": "auto",
+      "polygonRadius": 5
+    },
+    {
+      "id": "cluster2",
+      "title": "NEW CLUSTER",
+      "dataFile": "data2.json",
+      "centerColor": [
+        0.5,
+        0.5,
+        1
+      ],
+      "offset": "auto",
+      "autoOffset": true,
+      "liveReload": false,
+      "autoFetchScript": "",
+      "polygon": "auto",
+      "polygonRadius": 5
+    }
+  ],
+  "viewPresets": {
+    "1": {
+      "yaw": 0.45,
+      "pitch": 0.55,
+      "dist": 16,
+      "viewMode": 0,
+      "note": "\uacbd\uc81c \ub9f5 \uae30\ubcf8"
+    },
+    "2": {
+      "yaw": 1.2,
+      "pitch": 0.35,
+      "dist": 28,
+      "viewMode": 0,
+      "note": "\uc591\ucabd \ud074\ub7ec\uc2a4\ud130 \uc804\uccb4"
+    },
+    "3": {
+      "yaw": 0,
+      "pitch": 0.8,
+      "dist": 12,
+      "viewMode": 0,
+      "note": "\ud0d1\ub2e4\uc6b4 \uadfc\uc811"
+    },
+    "4": {
+      "yaw": 0.45,
+      "pitch": 0,
+      "dist": 10,
+      "viewMode": 1,
+      "note": "\uc0ac\uc774\ub4dc \ubdf0"
+    },
+    "D": {
+      "yaw": 0.45,
+      "pitch": 0.55,
+      "dist": 16,
+      "viewMode": 0,
+      "note": "\ucd08\uae30 \uacbd\uc81c\ub9f5 \uc2dc\uc810"
+    }
+  }
+}

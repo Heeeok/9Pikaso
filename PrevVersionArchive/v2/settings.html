@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PIKASO — Settings</title>
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#0a0a0f;
+    --bg-card:rgba(15,25,40,0.92);
+    --accent:#00e5ff;
+    --accent-dim:rgba(0,229,255,0.15);
+    --accent-glow:rgba(0,229,255,0.3);
+    --text:#c8dce8;
+    --text-dim:#6b8499;
+    --border:rgba(0,229,255,0.15);
+    --font-mono:'SF Mono','Menlo','Fira Code',monospace;
+    --font-kr:'Noto Sans KR',system-ui,-apple-system,sans-serif;
+    --slider-track:rgba(0,229,255,0.12);
+    --slider-fill:#00e5ff;
+  }
+  html{font-size:13px}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font-kr);
+    min-height:100vh;
+    overflow-x:hidden;
+    overflow-y:auto;
+    padding:1rem;
+  }
+  ::-webkit-scrollbar{width:5px}
+  ::-webkit-scrollbar-track{background:transparent}
+  ::-webkit-scrollbar-thumb{background:var(--accent-dim);border-radius:3px}
+  ::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+
+  /* Header */
+  .header{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0.5rem 0 1rem;
+    border-bottom:1px solid var(--border);
+    margin-bottom:1rem;
+  }
+  .header h1{
+    font-size:1.1rem;font-weight:500;
+    color:var(--accent);letter-spacing:0.08em;
+    text-shadow:0 0 12px var(--accent-glow);
+  }
+  .header .hint{font-size:0.75rem;color:var(--text-dim)}
+
+  /* Section */
+  .section{
+    background:var(--bg-card);
+    border:1px solid var(--border);
+    border-radius:6px;
+    padding:0.8rem 1rem;
+    margin-bottom:0.8rem;
+  }
+  .section-title{
+    font-size:0.8rem;font-weight:600;
+    color:var(--accent);letter-spacing:0.06em;
+    text-transform:uppercase;
+    margin-bottom:0.6rem;
+    padding-bottom:0.3rem;
+    border-bottom:1px solid var(--border);
+  }
+
+  /* Row */
+  .row{
+    display:flex;align-items:center;
+    justify-content:space-between;
+    padding:0.35rem 0;
+    gap:0.8rem;
+  }
+  .row label{
+    font-size:0.78rem;color:var(--text);
+    flex:0 0 auto;min-width:110px;
+  }
+  .row .control{
+    display:flex;align-items:center;gap:0.5rem;
+    flex:1;justify-content:flex-end;
+  }
+
+  /* Slider */
+  input[type="range"]{
+    -webkit-appearance:none;appearance:none;
+    width:120px;height:4px;
+    background:var(--slider-track);
+    border-radius:2px;outline:none;
+    cursor:pointer;
+  }
+  input[type="range"]::-webkit-slider-thumb{
+    -webkit-appearance:none;appearance:none;
+    width:12px;height:12px;
+    border-radius:50%;
+    background:var(--slider-fill);
+    box-shadow:0 0 6px var(--accent-glow);
+    cursor:pointer;
+  }
+
+  /* Number input */
+  input[type="number"],select{
+    width:60px;height:26px;
+    background:rgba(0,229,255,0.06);
+    border:1px solid var(--border);
+    border-radius:4px;
+    color:var(--text);
+    font-family:var(--font-mono);
+    font-size:0.72rem;
+    text-align:center;
+    outline:none;
+  }
+  input[type="number"]:focus,select:focus{
+    border-color:var(--accent);
+    box-shadow:0 0 4px var(--accent-glow);
+  }
+  select{width:80px;cursor:pointer}
+  option{background:var(--bg);color:var(--text)}
+
+  /* Value display */
+  .val{
+    font-family:var(--font-mono);
+    font-size:0.72rem;
+    color:var(--accent);
+    min-width:36px;text-align:right;
+  }
+
+  /* Toggle switch */
+  .toggle{
+    position:relative;width:36px;height:20px;
+    background:rgba(0,229,255,0.1);
+    border:1px solid var(--border);
+    border-radius:10px;cursor:pointer;
+    transition:all 0.25s;
+  }
+  .toggle.on{
+    background:rgba(0,229,255,0.25);
+    border-color:var(--accent);
+  }
+  .toggle .knob{
+    position:absolute;top:2px;left:2px;
+    width:14px;height:14px;
+    border-radius:50%;
+    background:var(--text-dim);
+    transition:all 0.25s;
+  }
+  .toggle.on .knob{
+    left:18px;
+    background:var(--accent);
+    box-shadow:0 0 6px var(--accent-glow);
+  }
+
+  /* Button */
+  .btn{
+    display:inline-flex;align-items:center;
+    padding:0.3rem 0.8rem;
+    background:rgba(0,229,255,0.08);
+    border:1px solid var(--border);
+    border-radius:4px;
+    color:var(--accent);
+    font-size:0.75rem;font-weight:500;
+    cursor:pointer;
+    transition:all 0.2s;
+  }
+  .btn:hover{
+    background:rgba(0,229,255,0.18);
+    border-color:var(--accent);
+    box-shadow:0 0 8px var(--accent-glow);
+  }
+
+  /* Animations */
+  @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+  .section{animation:fadeIn 0.3s ease-out both}
+  .section:nth-child(2){animation-delay:0.05s}
+  .section:nth-child(3){animation-delay:0.1s}
+  .section:nth-child(4){animation-delay:0.15s}
+  .section:nth-child(5){animation-delay:0.2s}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>⚙ SETTINGS</h1>
+  <span class="hint">press <b>,</b> to close</span>
+</div>
+
+<!-- Layout Section -->
+<div class="section">
+  <div class="section-title">Layout</div>
+
+  <div class="row">
+    <label>구조</label>
+    <div class="control">
+      <select id="polygon" onchange="send('layout.polygon', this.value === 'auto' ? 'auto' : parseInt(this.value))">
+        <option value="auto">Auto</option>
+        <option value="3">Triangle</option>
+        <option value="4">Square</option>
+        <option value="5">Pentagon</option>
+        <option value="6">Hexagon</option>
+        <option value="7">Heptagon</option>
+        <option value="8">Octagon</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="row">
+    <label>Spread (°)</label>
+    <div class="control">
+      <input type="range" id="spreadDeg" min="5" max="60" step="1" value="26"
+             oninput="updVal(this); send('layout.spreadDeg', parseFloat(this.value))">
+      <span class="val" id="spreadDeg_v">26</span>
+    </div>
+  </div>
+
+  <div class="row">
+    <label>Branch rMin</label>
+    <div class="control">
+      <input type="range" id="rMin" min="0.5" max="5" step="0.1" value="1.4"
+             oninput="updVal(this); send('layout.rMin', parseFloat(this.value))">
+      <span class="val" id="rMin_v">1.4</span>
+    </div>
+  </div>
+
+  <div class="row">
+    <label>Branch rMax</label>
+    <div class="control">
+      <input type="range" id="rMax" min="1" max="10" step="0.1" value="3.8"
+             oninput="updVal(this); send('layout.rMax', parseFloat(this.value))">
+      <span class="val" id="rMax_v">3.8</span>
+    </div>
+  </div>
+
+  <div class="row">
+    <label>클러스터 크기</label>
+    <div class="control">
+      <input type="range" id="polygonRadius" min="2" max="15" step="0.5" value="5.0"
+             oninput="updVal(this); send('layout.polygonRadius', parseFloat(this.value))">
+      <span class="val" id="polygonRadius_v">5.0</span>
+    </div>
+  </div>
+</div>
+
+<!-- Camera Section -->
+<div class="section">
+  <div class="section-title">Camera</div>
+
+  <div class="row">
+    <label>Spin Speed</label>
+    <div class="control">
+      <input type="range" id="spinSpeed" min="0" max="1" step="0.01" value="0.15"
+             oninput="updVal(this); send('camera.spinSpeed', parseFloat(this.value))">
+      <span class="val" id="spinSpeed_v">0.15</span>
+    </div>
+  </div>
+
+  <div class="row">
+    <label>Pitch Sway</label>
+    <div class="control">
+      <input type="range" id="pitchSway" min="0" max="0.15" step="0.005" value="0.03"
+             oninput="updVal(this); send('camera.pitchSway', parseFloat(this.value))">
+      <span class="val" id="pitchSway_v">0.03</span>
+    </div>
+  </div>
+
+  <div class="row">
+    <label>Fly Duration</label>
+    <div class="control">
+      <input type="range" id="flyDuration" min="0.2" max="3" step="0.05" value="0.85"
+             oninput="updVal(this); send('camera.flyDuration', parseFloat(this.value))">
+      <span class="val" id="flyDuration_v">0.85</span>
+    </div>
+  </div>
+
+  <div class="row">
+    <label>Offset X</label>
+    <div class="control">
+      <input type="range" id="camOffsetX" min="-10" max="10" step="0.5" value="0"
+             oninput="updVal(this); send('camera.camOffsetX', parseFloat(this.value))">
+      <span class="val" id="camOffsetX_v">0.0</span>
+    </div>
+  </div>
+
+  <div class="row">
+    <label>Offset Y</label>
+    <div class="control">
+      <input type="range" id="camOffsetY" min="-10" max="10" step="0.5" value="0"
+             oninput="updVal(this); send('camera.camOffsetY', parseFloat(this.value))">
+      <span class="val" id="camOffsetY_v">0.0</span>
+    </div>
+  </div>
+
+  <div class="row">
+    <label>Offset Z</label>
+    <div class="control">
+      <input type="range" id="camOffsetZ" min="-10" max="10" step="0.5" value="0"
+             oninput="updVal(this); send('camera.camOffsetZ', parseFloat(this.value))">
+      <span class="val" id="camOffsetZ_v">0.0</span>
+    </div>
+  </div>
+
+  <div class="row">
+    <label>Mother Zoom</label>
+    <div class="control">
+      <input type="range" id="motherZoom" min="20" max="80" step="1" value="45"
+             oninput="updVal(this); send('camera.motherZoom', parseFloat(this.value))">
+      <span class="val" id="motherZoom_v">45</span>
+    </div>
+  </div>
+</div>
+
+<!-- Update Intervals Section -->
+<div class="section">
+  <div class="section-title">Auto Update</div>
+
+  <div class="row">
+    <label>Economy (min)</label>
+    <div class="control">
+      <input type="number" id="economyInterval" min="5" max="360" value="30"
+             onchange="send('auto_update.economy_interval_min', parseInt(this.value))">
+    </div>
+  </div>
+
+  <div class="row">
+    <label>News (min)</label>
+    <div class="control">
+      <input type="number" id="newsInterval" min="1" max="120" value="10"
+             onchange="send('auto_update.news_interval_min', parseInt(this.value))">
+    </div>
+  </div>
+</div>
+
+<!-- Labels Section -->
+<div class="section">
+  <div class="section-title">Labels</div>
+
+  <div class="row">
+    <label>Base Scale</label>
+    <div class="control">
+      <input type="range" id="baseScaleMul" min="0.3" max="3" step="0.05" value="1.0"
+             oninput="updVal(this); send('labels.baseScaleMul', parseFloat(this.value))">
+      <span class="val" id="baseScaleMul_v">1.0</span>
+    </div>
+  </div>
+
+  <div class="row">
+    <label>Branch Scale</label>
+    <div class="control">
+      <input type="range" id="branchScaleMul" min="0.2" max="2" step="0.02" value="0.62"
+             oninput="updVal(this); send('labels.branchScaleMul', parseFloat(this.value))">
+      <span class="val" id="branchScaleMul_v">0.62</span>
+    </div>
+  </div>
+</div>
+
+<!-- Clusters Section -->
+<div class="section" id="clustersSection" style="display:none">
+  <div class="section-title">Clusters</div>
+  <div id="clusterRows"></div>
+</div>
+
+<!-- Actions Section -->
+<div class="section">
+  <div class="section-title">Actions</div>
+  <div class="row">
+    <label>Reset Defaults</label>
+    <div class="control">
+      <button class="btn" onclick="resetDefaults()">RESET</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ── Helpers ──
+  function updVal(el) {
+    const vSpan = document.getElementById(el.id + '_v');
+    if (vSpan) vSpan.textContent = el.value;
+  }
+
+  function send(key, value) {
+    const msg = JSON.stringify({ key: key, value: value });
+    try {
+      window.webkit.messageHandlers.settingsUpdate.postMessage(msg);
+    } catch(e) {
+      console.log('[Settings] send:', key, '=', value);
+    }
+  }
+
+  // ── Load current config ──
+  function loadCurrentConfig() {
+    try {
+      const xhr = new XMLHttpRequest();
+      xhr.open('GET', 'config.json', false); // sync for init
+      xhr.send();
+      if (xhr.status === 200 || xhr.status === 0) {
+        const cfg = JSON.parse(xhr.responseText);
+        applyConfig(cfg);
+      }
+    } catch(e) {
+      console.log('[Settings] Could not load config.json:', e);
+    }
+  }
+
+  function applyConfig(cfg) {
+    // Layout
+    if (cfg.layout) {
+      setVal('polygon', cfg.layout.polygon === 'auto' || cfg.layout.polygon === -1 ? 'auto' : cfg.layout.polygon);
+      setSlider('spreadDeg', cfg.layout.spreadDeg);
+      setSlider('rMin', cfg.layout.rMin);
+      setSlider('rMax', cfg.layout.rMax);
+      setSlider('polygonRadius', cfg.layout.polygonRadius);
+    }
+    // Camera
+    if (cfg.camera) {
+      setSlider('spinSpeed', cfg.camera.spinSpeed);
+      setSlider('pitchSway', cfg.camera.pitchSway);
+      setSlider('flyDuration', cfg.camera.flyDuration);
+      setSlider('camOffsetX', cfg.camera.camOffsetX);
+      setSlider('camOffsetY', cfg.camera.camOffsetY);
+      setSlider('camOffsetZ', cfg.camera.camOffsetZ);
+      setSlider('motherZoom', cfg.camera.motherZoom);
+    }
+    // Auto Update
+    if (cfg.auto_update) {
+      setNum('economyInterval', cfg.auto_update.economy_interval_min);
+      setNum('newsInterval', cfg.auto_update.news_interval_min);
+    }
+    // Labels
+    if (cfg.labels) {
+      setSlider('baseScaleMul', cfg.labels.baseScaleMul);
+      setSlider('branchScaleMul', cfg.labels.branchScaleMul);
+    }
+    // Clusters
+    if (cfg.clusters) {
+      buildClusterRows(cfg.clusters);
+    }
+  }
+
+  function setSlider(id, val) {
+    const el = document.getElementById(id);
+    if (el && val != null) {
+      el.value = val;
+      updVal(el);
+    }
+  }
+
+  function setVal(id, val) {
+    const el = document.getElementById(id);
+    if (el && val != null) el.value = val;
+  }
+
+  function setNum(id, val) {
+    const el = document.getElementById(id);
+    if (el && val != null) el.value = val;
+  }
+
+  function resetDefaults() {
+    send('_reset', true);
+  }
+
+  // ── Cluster rows ──
+  function buildClusterRows(clusters) {
+    const sec = document.getElementById('clustersSection');
+    const container = document.getElementById('clusterRows');
+    if (!clusters || !clusters.length) { sec.style.display = 'none'; return; }
+    sec.style.display = '';
+    let html = '';
+    for (let i = 0; i < clusters.length; i++) {
+      const c = clusters[i];
+      const pr = c.polygonRadius || 5;
+      html += `
+        <div class="row">
+          <label style="color:var(--accent);font-weight:600">${c.id || 'cluster'+i}</label>
+          <div class="control">
+            <span style="font-size:0.7rem;color:var(--text-dim)">크기</span>
+            <input type="range" id="clR${i}" min="2" max="15" step="0.5" value="${pr}"
+                   oninput="updVal(this); send('clusters[${i}].polygonRadius', parseFloat(this.value))">
+            <span class="val" id="clR${i}_v">${pr}</span>
+          </div>
+        </div>`;
+    }
+    container.innerHTML = html;
+  }
+
+  // Init
+  loadCurrentConfig();
+</script>
+</body>
+</html>

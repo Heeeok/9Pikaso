@@ -1,0 +1,1612 @@
+{
+  "version": 1,
+  "country": "kr",
+  "country_kr": "대한민국",
+  "title": "ECONOMY MAP",
+  "title_kr": "경제 정보 지도",
+  "lastUpdated": "2026-02-24",
+  "center": {
+    "id": "overview",
+    "name": "ECONOMY",
+    "name_kr": "경제 개요",
+    "summary_3d": "ECONOMIC OVERVIEW",
+    "description_kr": "경제란 사람들이 물건을 만들고, 사고팔고, 서비스를 주고받는 모든 활동을 말해요. 마치 거대한 생태계처럼 모든 것이 서로 연결되어 있어서, 한쪽이 흔들리면 다른 쪽도 영향을 받아요. 이 지도는 경제를 이해하는 데 필요한 핵심 지표들을 초보자도 알기 쉽게 정리한 거예요."
+  },
+  "categories": [
+    {
+      "id": "macro",
+      "name": "MACRO",
+      "name_kr": "거시경제",
+      "summary_3d": "MACROECONOMICS",
+      "color": [
+        0.9,
+        0.15,
+        0.15
+      ],
+      "branches": [
+        {
+          "id": "gdp",
+          "name": "GDP",
+          "name_kr": "국내총생산",
+          "summary_3d": "GROSS DOM PRODUCT",
+          "description_kr": "GDP는 쉽게 말해 나라의 연봉이에요. 우리나라가 1년 동안 만들어낸 모든 물건과 서비스의 총 가치를 합한 거예요. 빵집에서 빵을 팔고, 미용실에서 머리를 자르고, 삼성에서 반도체를 수출한 것까지 전부 포함해요. 이 숫자가 커지면 나라 경제가 성장하고 있다는 뜻이에요.",
+          "hidden_meaning_kr": "GDP가 올라도 대기업 위주로 성장하면 체감경기는 나빠질 수 있어요. 반대로 GDP가 약간 떨어져도 중소기업이 살아나면 실제 생활은 나아질 수 있어요. 또한 GDP에는 가사노동이나 자원봉사 같은 비시장 활동은 포함되지 않아서, 국민의 진짜 삶의 질을 완벽하게 보여주진 못해요.",
+          "action_hint_kr": "GDP 성장률이 2분기 연속 마이너스면 '기술적 경기침체'예요. 이때는 안전자산 비중을 늘리는 걸 고려해보세요. 반대로 GDP가 꾸준히 오르고 있다면 주식 같은 위험자산에 좀 더 관심을 가져볼 만해요.",
+          "value": "-0.28% (전분기 대비, 한국)",
+          "trend": "down",
+          "time_horizon": "quarterly",
+          "sources": [
+            {
+              "name": "U.S. Bureau of Economic Analysis",
+              "url": "https://www.bea.gov/data/gdp/gross-domestic-product",
+              "date": "2025-09",
+              "type": "official"
+            },
+            {
+              "name": "FRED - Real GDP",
+              "url": "https://fred.stlouisfed.org/series/GDPC1",
+              "date": "2025-09",
+              "type": "official"
+            },
+            {
+              "name": "한국은행 경제통계시스템",
+              "url": "https://ecos.bok.or.kr/",
+              "date": "2025-09",
+              "type": "official"
+            }
+          ],
+          "reliability": {
+            "score": 10,
+            "basis": "정부 공식 통계, 분기별 발표",
+            "freshness": "quarterly",
+            "factOrOpinion": "fact"
+          },
+          "related": [
+            "cpi",
+            "unemployment",
+            "consumer_conf",
+            "leading_index",
+            "recession"
+          ]
+        },
+        {
+          "id": "cpi",
+          "name": "CPI",
+          "name_kr": "소비자물가지수",
+          "summary_3d": "CONSUMER PRICE IDX",
+          "description_kr": "CPI는 장바구니 물가를 숫자로 나타낸 거예요. 우리가 일상에서 사는 식료품, 옷, 교통비, 집세 같은 것들의 가격을 모아서 평균을 낸 거죠. 이 숫자가 오르면 '인플레이션'이라고 해요. 같은 돈으로 살 수 있는 게 줄어든다는 뜻이에요. 월급은 그대로인데 라면 가격이 오르면 체감되죠.",
+          "hidden_meaning_kr": "CPI 평균이 3%라고 해도 내가 자주 사는 물건은 10% 올랐을 수 있어요. 특히 식료품과 에너지는 변동이 심해서 이걸 빼고 계산한 '근원 CPI'를 중앙은행은 더 중요하게 봐요. 또 CPI에는 주택 구매 가격이 직접 포함되지 않아서 집값 폭등이 CPI에 바로 반영되지 않아요.",
+          "action_hint_kr": "CPI가 지속적으로 3% 이상이면 현금을 그냥 갖고 있으면 손해예요. 물가연동채권(TIPS)이나 실물자산을 고려해보세요. CPI가 갑자기 뛰면 금리 인상이 올 수 있으니 변동금리 대출이 있다면 고정금리 전환을 검토해보세요.",
+          "value": "0.1% (전년 동월 대비, 한국)",
+          "trend": "down",
+          "time_horizon": "monthly",
+          "sources": [
+            {
+              "name": "U.S. Bureau of Labor Statistics",
+              "url": "https://www.bls.gov/cpi/",
+              "date": "2025-09",
+              "type": "official"
+            },
+            {
+              "name": "FRED - CPI",
+              "url": "https://fred.stlouisfed.org/series/CPIAUCSL",
+              "date": "2025-09",
+              "type": "official"
+            },
+            {
+              "name": "통계청 소비자물가지수",
+              "url": "https://kostat.go.kr/",
+              "date": "2025-09",
+              "type": "official"
+            }
+          ],
+          "reliability": {
+            "score": 10,
+            "basis": "정부 공식 통계, 매월 발표",
+            "freshness": "monthly",
+            "factOrOpinion": "fact"
+          },
+          "related": [
+            "interest_rate",
+            "central_bank",
+            "consumer_conf",
+            "bond_yield",
+            "commodities"
+          ]
+        },
+        {
+          "id": "interest_rate",
+          "name": "INTEREST RATE",
+          "name_kr": "기준금리",
+          "summary_3d": "BASE INTEREST RATE",
+          "description_kr": "기준금리는 중앙은행이 정하는 '이자의 기준값'이에요. 은행끼리 돈을 빌릴 때 쓰는 금리인데, 이게 올라가면 우리가 은행에서 대출받을 때 이자도 올라가요. 반대로 내려가면 대출 이자가 싸져서 돈 빌리기 쉬워져요. 중앙은행이 경제의 '온도 조절기'처럼 이걸 올렸다 내렸다 해요.",
+          "hidden_meaning_kr": "금리가 오른다고 바로 경제가 식는 게 아니에요. 보통 6개월에서 1년 정도 시차가 있어요. 그리고 '실질금리'라는 게 중요한데, 금리가 5%여도 물가가 5% 오르면 실질금리는 0%예요. 돈을 빌려도 실질적으로 이자를 안 내는 셈이죠.",
+          "action_hint_kr": "금리 인상기에는 변동금리 대출을 고정금리로 바꾸는 걸 고려하세요. 금리 인하가 예상될 때는 장기채권 가격이 오를 수 있으니 채권 투자를 검토해볼 만해요. 예금금리도 올라가니 금리 인상기에는 단기 예금을 활용하세요.",
+          "value": "한은: 1.00% / Fed 기준금리: 3.64%",
+          "trend": "down",
+          "time_horizon": "quarterly",
+          "sources": [
+            {
+              "name": "Federal Reserve",
+              "url": "https://www.federalreserve.gov/monetarypolicy/openmarket.htm",
+              "date": "2025-09",
+              "type": "official"
+            },
+            {
+              "name": "FRED - Federal Funds Rate",
+              "url": "https://fred.stlouisfed.org/series/FEDFUNDS",
+              "date": "2025-09",
+              "type": "official"
+            },
+            {
+              "name": "한국은행 기준금리",
+              "url": "https://www.bok.or.kr/portal/singl/baseRate/list.do",
+              "date": "2025-09",
+              "type": "official"
+            }
+          ],
+          "reliability": {
+            "score": 10,
+            "basis": "중앙은행 공식 발표",
+            "freshness": "quarterly",
+            "factOrOpinion": "fact"
+          },
+          "related": [
+            "cpi",
+            "central_bank",
+            "bond_yield",
+            "forex",
+            "real_estate"
+          ]
+        },
+        {
+          "id": "unemployment",
+          "name": "UNEMPLOYMENT",
+          "name_kr": "실업률",
+          "summary_3d": "UNEMPLOYMENT RATE",
+          "description_kr": "실업률은 일하고 싶은데 일자리를 못 구한 사람의 비율이에요. 전체 일하는 사람 중에서 몇 퍼센트가 일자리를 찾고 있는지 보여줘요. 이 숫자가 낮으면 좋은 거예요. 사람들이 대부분 일을 하고 있다는 뜻이니까요. 보통 4~5% 정도면 '완전고용'에 가깝다고 봐요.",
+          "hidden_meaning_kr": "실업률은 '일자리를 찾는 사람'만 세요. 구직을 아예 포기한 사람은 빠져요. 그래서 실업률이 낮아도 실제로는 많은 사람이 일을 못 하고 있을 수 있어요. 또 파트타임으로 일하면서 풀타임을 원하는 사람도 '취업자'로 잡혀요. 그래서 'U-6 실업률'이라는 넓은 기준도 함께 봐야 해요.",
+          "action_hint_kr": "실업률이 급등하기 시작하면 경기침체 신호일 수 있어요. 비상금을 6개월치 생활비 이상으로 늘려두세요. 반대로 실업률이 매우 낮으면 임금 상승 → 인플레이션 → 금리 인상으로 이어질 수 있으니 금리 변동에 대비하세요.",
+          "value": "4.0% (한국, 15세 이상)",
+          "trend": "up",
+          "time_horizon": "monthly",
+          "sources": [
+            {
+              "name": "U.S. Bureau of Labor Statistics",
+              "url": "https://www.bls.gov/cps/",
+              "date": "2025-09",
+              "type": "official"
+            },
+            {
+              "name": "FRED - Unemployment Rate",
+              "url": "https://fred.stlouisfed.org/series/UNRATE",
+              "date": "2025-09",
+              "type": "official"
+            },
+            {
+              "name": "통계청 고용동향",
+              "url": "https://kostat.go.kr/",
+              "date": "2025-09",
+              "type": "official"
+            }
+          ],
+          "reliability": {
+            "score": 9,
+            "basis": "정부 공식 통계, 매월 발표 (표본조사 기반)",
+            "freshness": "monthly",
+            "factOrOpinion": "fact"
+          },
+          "related": [
+            "gdp",
+            "consumer_conf",
+            "cpi",
+            "recession",
+            "central_bank"
+          ]
+        },
+        {
+          "id": "consumer_conf",
+          "name": "CONSUMER CONF",
+          "name_kr": "소비자신뢰지수",
+          "summary_3d": "CONSUMER CONFIDENCE",
+          "description_kr": "소비자신뢰지수는 사람들이 '앞으로 경제가 좋아질까, 나빠질까'를 느끼는 걸 숫자로 만든 거예요. 설문조사로 '요즘 살기 어때요? 앞으로 6개월 뒤에는 어떨 것 같아요?'라고 물어보는 거죠. 100이 기준인데, 100보다 높으면 '경제 좋아질 거야'라고 생각하는 사람이 많다는 뜻이에요.",
+          "hidden_meaning_kr": "이 지수는 '느낌'이에요. 실제 경제 상황과 다를 수 있어요. 하지만 사람들이 '앞으로 좋아질 거야'라고 생각하면 실제로 소비를 늘리기 때문에 경제가 진짜 좋아지는 '자기실현적 예언' 효과가 있어요. 미디어의 영향을 많이 받아서 뉴스가 부정적이면 실제 경제와 관계없이 떨어지기도 해요.",
+          "action_hint_kr": "소비자신뢰지수가 3개월 연속 하락하면 소비 둔화가 올 수 있어요. 소비재, 유통 관련 주식은 조심하세요. 반대로 지수가 반등하기 시작하면 소비 회복을 기대할 수 있으니 소매업, 여행업 관련 투자를 검토해볼 만해요.",
+          "value": "10.8 (한국 소비자신뢰, OECD)",
+          "trend": "up",
+          "time_horizon": "monthly",
+          "sources": [
+            {
+              "name": "The Conference Board",
+              "url": "https://www.conference-board.org/topics/consumer-confidence",
+              "date": "2025-09",
+              "type": "research"
+            },
+            {
+              "name": "University of Michigan Consumer Sentiment",
+              "url": "https://data.sca.isr.umich.edu/fetchdoc.php?docid=sca",
+              "date": "2025-09",
+              "type": "research"
+            },
+            {
+              "name": "한국은행 소비자동향조사",
+              "url": "https://ecos.bok.or.kr/",
+              "date": "2025-09",
+              "type": "official"
+            }
+          ],
+          "reliability": {
+            "score": 7,
+            "basis": "설문조사 기반, 심리지표라 주관적 요소 포함",
+            "freshness": "monthly",
+            "factOrOpinion": "estimate"
+          },
+          "related": [
+            "gdp",
+            "unemployment",
+            "consumer",
+            "stock_index",
+            "recession"
+          ]
+        },
+        {
+          "id": "pmi",
+          "name": "PMI",
+          "name_kr": "구매관리자지수",
+          "summary_3d": "PURCHASING MGR IDX",
+          "description_kr": "PMI는 공장 사장님들한테 '요즘 주문 많이 들어와요? 직원 더 뽑을 거예요? 재고는 어때요?'라고 물어본 결과예요. 50이 기준인데, 50 넘으면 '경기 확장'(공장이 바빠지고 있다), 50 밑이면 '경기 위축'(공장이 한가해지고 있다)이에요. 제조업과 서비스업 PMI가 따로 있어요.",
+          "hidden_meaning_kr": "PMI는 GDP보다 1~2개월 먼저 움직여서 '선행지표'로 불려요. 하지만 50 이하라고 바로 경기침체는 아니에요. 48 정도면 약한 위축이고, 45 이하면 심각한 위축이에요. 또 제조업 PMI가 나빠도 서비스업 PMI가 좋으면 경제 전체는 괜찮을 수 있어요. 두 개를 같이 봐야 해요.",
+          "action_hint_kr": "PMI가 50을 넘어 상승 추세면 경기 확장을 기대할 수 있어요. 산업재, 원자재 관련 투자를 고려해보세요. PMI가 50 아래로 3개월 이상 지속되면 방어적 포트폴리오로 전환하는 게 좋아요.",
+          "value": "51.3 (제조업)",
+          "trend": "up",
+          "time_horizon": "monthly",
+          "sources": [
+            {
+              "name": "ISM Manufacturing PMI",
+              "url": "https://www.ismworld.org/supply-management-news-and-reports/reports/ism-report-on-business/",
+              "date": "2025-09",
+              "type": "research"
+            },
+            {
+              "name": "S&P Global PMI",
+              "url": "https://www.pmi.spglobal.com/Public/Home/PressRelease",
+              "date": "2025-09",
+              "type": "research"
+            },
+            {
+              "name": "FRED - ISM PMI",
+              "url": "https://fred.stlouisfed.org/series/MANEMP",
+              "date": "2025-09",
+              "type": "official"
+            }
+          ],
+          "reliability": {
+            "score": 8,
+            "basis": "기업 설문 기반, 경기 선행성 높음",
+            "freshness": "monthly",
+            "factOrOpinion": "estimate"
+          },
+          "related": [
+            "gdp",
+            "leading_index",
+            "industrial",
+            "materials",
+            "stock_index"
+          ]
+        },
+        {
+          "id": "leading_index",
+          "name": "LEADING INDEX",
+          "name_kr": "경기선행지수",
+          "summary_3d": "LEADING ECON INDEX",
+          "description_kr": "경기선행지수는 경제의 '내비게이션'이에요. 앞으로 6~12개월 뒤에 경기가 좋아질지 나빠질지 미리 알려주는 지표들을 모아놓은 거예요. 주식시장, 신규 주문, 건축허가 등 10개 항목을 종합해요. 이 지수가 올라가면 앞으로 경기가 좋아질 가능성이 높고, 내려가면 나빠질 신호예요.",
+          "hidden_meaning_kr": "선행지수가 한두 달 하락했다고 바로 경기침체는 아니에요. 역사적으로 6개월 이상 연속 하락해야 침체 신호로 봐요. 또 이 지수의 10개 구성항목 중 어떤 것이 끌어내리는지가 중요해요. 주식시장 하락이 원인이면 일시적일 수 있지만, 신규 주문과 건축허가가 동시에 떨어지면 더 심각해요.",
+          "action_hint_kr": "경기선행지수가 6개월 연속 하락하면 경기침체에 대비하세요. 현금 비중을 높이고, 경기방어주(필수소비재, 헬스케어, 유틸리티)로 포트폴리오를 조정하는 걸 고려해보세요. 반대로 바닥을 찍고 반등하면 경기민감주를 매수할 타이밍일 수 있어요.",
+          "value": "100.8 (2016=100)",
+          "trend": "down",
+          "time_horizon": "monthly",
+          "sources": [
+            {
+              "name": "The Conference Board LEI",
+              "url": "https://www.conference-board.org/topics/us-leading-indicators",
+              "date": "2025-09",
+              "type": "research"
+            },
+            {
+              "name": "FRED - Leading Index",
+              "url": "https://fred.stlouisfed.org/series/USSLIND",
+              "date": "2025-09",
+              "type": "official"
+            },
+            {
+              "name": "통계청 경기종합지수",
+              "url": "https://kostat.go.kr/",
+              "date": "2025-09",
+              "type": "official"
+            }
+          ],
+          "reliability": {
+            "score": 8,
+            "basis": "복합 지표, 연구기관 발표",
+            "freshness": "monthly",
+            "factOrOpinion": "estimate"
+          },
+          "related": [
+            "gdp",
+            "pmi",
+            "stock_index",
+            "recession",
+            "consumer_conf"
+          ]
+        },
+        {
+          "id": "kr_cpi",
+          "name": "KR CPI",
+          "name_kr": "한국 소비자물가",
+          "summary_3d": "KR CONSUMER PRICE",
+          "description_kr": "한국은행이 매월 발표하는 소비자물가지수(CPI)로, 2020년을 기준(100)으로 가격 변동을 추적합니다. 식료품, 주거, 교통, 교육 등 460여 개 품목의 가격을 종합한 지표로, 국내 인플레이션의 핵심 바로미터입니다.",
+          "hidden_meaning_kr": "한국 CPI는 주거비 반영 방식이 미국과 달라서 전세가격 변동이 잘 드러나지 않을 수 있어요. 농산물과 석유류를 제외한 '근원물가'가 한국은행 금리 결정에 더 중요하게 반영됩니다.",
+          "action_hint_kr": "한국 CPI가 한은 목표(2%)를 크게 상회하면 금리 인상 가능성이 높아요. 변동금리 대출이 있다면 고정금리 전환을 검토하고, 물가연동 국채(물가채)도 고려해보세요.",
+          "value": "ECOS 연동 대기",
+          "trend": "stable",
+          "time_horizon": "monthly",
+          "sources": [
+            {
+              "name": "한국은행 ECOS",
+              "url": "https://ecos.bok.or.kr/",
+              "date": "auto",
+              "type": "official"
+            }
+          ],
+          "reliability": {
+            "score": 10,
+            "basis": "한국은행 공식 통계",
+            "freshness": "monthly",
+            "factOrOpinion": "fact"
+          },
+          "related": ["cpi", "kr_base_rate", "interest_rate"]
+        },
+        {
+          "id": "kr_base_rate",
+          "name": "BOK RATE",
+          "name_kr": "한은 기준금리",
+          "summary_3d": "BOK BASE RATE",
+          "description_kr": "한국은행 금융통화위원회가 결정하는 기준금리입니다. 연 8회(매 6주마다) 결정하며, 시중은행 예금/대출 금리, 채권 금리, 환율 등 한국 경제 전반에 영향을 미치는 가장 중요한 정책 금리입니다.",
+          "hidden_meaning_kr": "한은은 Fed와 금리 격차가 너무 벌어지면 자본 유출 우려로 독자적 인하가 어려워요. 한미 금리차와 원/달러 환율을 함께 봐야 한은의 다음 행보를 예측할 수 있습니다.",
+          "action_hint_kr": "한은 기준금리가 인하 사이클에 진입하면 채권 가격 상승이 예상돼요. 장기국채 ETF를 검토해보세요. 인상기에는 예금금리가 올라가니 정기예금으로 확정수익을 확보하세요.",
+          "value": "ECOS 연동 대기",
+          "trend": "stable",
+          "time_horizon": "quarterly",
+          "sources": [
+            {
+              "name": "한국은행 ECOS",
+              "url": "https://ecos.bok.or.kr/",
+              "date": "auto",
+              "type": "official"
+            }
+          ],
+          "reliability": {
+            "score": 10,
+            "basis": "한국은행 공식 발표",
+            "freshness": "quarterly",
+            "factOrOpinion": "fact"
+          },
+          "related": ["interest_rate", "kr_cpi", "bond_yield", "forex"]
+        },
+        {
+          "id": "kr_m2",
+          "name": "KR M2",
+          "name_kr": "한국 통화량(M2)",
+          "summary_3d": "KR MONEY SUPPLY M2",
+          "description_kr": "M2 광의통화는 현금, 요구불예금, 저축성예금, 시장형금융상품(MMF, CD 등)을 모두 합한 통화량입니다. 쉽게 말해 경제에 풀려있는 돈의 총량이에요. 이 숫자가 빠르게 늘어나면 미래 인플레이션 압력이 커질 수 있어요.",
+          "hidden_meaning_kr": "M2 증가율이 명목GDP 성장률보다 높으면 여유 유동성이 자산시장(부동산, 주식)으로 흘러갈 수 있어요. 2020년 코로나 이후 M2 급증이 부동산 과열의 한 원인이었죠.",
+          "action_hint_kr": "M2 증가율이 10% 이상으로 급등하면 자산 인플레이션에 대비하세요. 실물자산 비중을 높이거나 인플레이션 헤지 자산을 고려해볼 만해요.",
+          "value": "ECOS 연동 대기",
+          "trend": "stable",
+          "time_horizon": "monthly",
+          "sources": [
+            {
+              "name": "한국은행 ECOS",
+              "url": "https://ecos.bok.or.kr/",
+              "date": "auto",
+              "type": "official"
+            }
+          ],
+          "reliability": {
+            "score": 10,
+            "basis": "한국은행 공식 통계",
+            "freshness": "monthly",
+            "factOrOpinion": "fact"
+          },
+          "related": ["kr_cpi", "kr_base_rate", "real_estate", "stock_index"]
+        },
+        {
+          "id": "kr_exports",
+          "name": "KR EXPORT",
+          "name_kr": "한국 수출",
+          "summary_3d": "KR EXPORT VALUE",
+          "description_kr": "한국 월별 수출액으로, 반도체·자동차·석유화학·선박 등 주요 수출 품목의 합계입니다. 수출 의존도가 높은 한국 경제에서 GDP의 약 40%를 차지하는 핵심 지표예요.",
+          "hidden_meaning_kr": "수출액이 줄어도 반도체 단가가 올라서 금액은 유지되는 경우가 있어요. 수출 물량과 단가를 나눠서 봐야 실제 경기 상황을 파악할 수 있습니다. 특히 대중국 수출 비중이 25% 이상이라 중국 경기 둔화가 직접 타격을 줍니다.",
+          "action_hint_kr": "수출이 3개월 연속 증가하면 경기 회복 신호예요. 수출 관련주(반도체, 자동차, 조선)에 관심을 가져보세요. 수출 부진이 이어지면 원화 약세 압력이 커지니 달러 자산 비중을 검토하세요.",
+          "value": "ECOS 연동 대기",
+          "trend": "stable",
+          "time_horizon": "monthly",
+          "sources": [
+            {
+              "name": "한국은행 ECOS",
+              "url": "https://ecos.bok.or.kr/",
+              "date": "auto",
+              "type": "official"
+            }
+          ],
+          "reliability": {
+            "score": 10,
+            "basis": "관세청/한국은행 공식 통계",
+            "freshness": "monthly",
+            "factOrOpinion": "fact"
+          },
+          "related": ["kr_imports", "forex", "tech", "industrial"]
+        },
+        {
+          "id": "kr_imports",
+          "name": "KR IMPORT",
+          "name_kr": "한국 수입",
+          "summary_3d": "KR IMPORT VALUE",
+          "description_kr": "한국 월별 수입액으로, 원유·천연가스·반도체장비·소비재 등의 합계입니다. 수출에서 수입을 뺀 것이 무역수지인데, 이 무역수지가 한국 경상수지의 핵심을 이루고 원화 가치에 직접 영향을 미쳐요.",
+          "hidden_meaning_kr": "수입이 늘어나는 게 무조건 나쁜 건 아니에요. 설비투자를 위한 자본재 수입 증가는 미래 생산능력 확충을 의미해요. 에너지 수입이 급증하면 국제 유가 상승이 원인인 경우가 많습니다.",
+          "action_hint_kr": "무역적자가 3개월 이상 지속되면 원화 약세 압력이 커져요. 달러 환율을 주시하고, 수입 원자재 비용 상승에 영향받는 업종(항공, 음식료)을 주의하세요.",
+          "value": "ECOS 연동 대기",
+          "trend": "stable",
+          "time_horizon": "monthly",
+          "sources": [
+            {
+              "name": "한국은행 ECOS",
+              "url": "https://ecos.bok.or.kr/",
+              "date": "auto",
+              "type": "official"
+            }
+          ],
+          "reliability": {
+            "score": 10,
+            "basis": "관세청/한국은행 공식 통계",
+            "freshness": "monthly",
+            "factOrOpinion": "fact"
+          },
+          "related": ["kr_exports", "forex", "commodities", "energy"]
+        }
+      ]
+    },
+    {
+      "id": "markets",
+      "name": "MARKETS",
+      "name_kr": "금융시장",
+      "summary_3d": "FINANCIAL MARKETS",
+      "color": [
+        0.2,
+        0.5,
+        0.95
+      ],
+      "branches": [
+        {
+          "id": "stock_index",
+          "name": "STOCK INDEX",
+          "name_kr": "주식시장",
+          "summary_3d": "STOCK MARKET INDEX",
+          "description_kr": "주식시장 지수는 여러 기업의 주식 가격을 하나의 숫자로 합쳐놓은 거예요. 예를 들어 S&P 500은 미국 대표 기업 500개의 평균이고, 코스피는 한국 대표 기업들의 평균이에요. 이 숫자가 오르면 전반적으로 기업들의 가치가 올라갔다는 뜻이고, 내리면 떨어졌다는 거예요.",
+          "hidden_meaning_kr": "지수가 올라도 모든 주식이 오르는 건 아니에요. 특히 S&P 500은 시가총액이 큰 기업(애플, 마이크로소프트 등)의 영향을 엄청 많이 받아요. 이 대형주 몇 개가 오르면 지수는 올라도 나머지 400개 기업은 떨어지고 있을 수 있어요. '시장 폭'(breadth)이라는 걸 함께 봐야 진짜 시장 건강도를 알 수 있어요.",
+          "action_hint_kr": "개별 주식 고르기 어려우면 지수를 추종하는 ETF(예: SPY, KODEX 200)에 투자하는 것도 방법이에요. 시장이 20% 이상 떨어지면 '약세장'이라고 하는데, 역사적으로 약세장은 평균 13개월 지속됐고 그 후에는 항상 회복했어요.",
+          "value": "S&P 500: 6,838 / KOSPI: 5,846 / NASDAQ: 22,627",
+          "trend": "down",
+          "time_horizon": "daily",
+          "sources": [
+            {
+              "name": "Yahoo Finance",
+              "url": "https://finance.yahoo.com/",
+              "date": "2025-09",
+              "type": "news"
+            },
+            {
+              "name": "한국거래소",
+              "url": "https://www.krx.co.kr/",
+              "date": "2025-09",
+              "type": "official"
+            },
+            {
+              "name": "FRED - S&P 500",
+              "url": "https://fred.stlouisfed.org/series/SP500",
+              "date": "2025-09",
+              "type": "official"
+            }
+          ],
+          "reliability": {
+            "score": 10,
+            "basis": "실시간 거래소 데이터",
+            "freshness": "daily",
+            "factOrOpinion": "fact"
+          },
+          "related": [
+            "bond_yield",
+            "volatility",
+            "consumer_conf",
+            "pmi",
+            "leading_index"
+          ]
+        },
+        {
+          "id": "bond_yield",
+          "name": "BOND YIELD",
+          "name_kr": "채권수익률",
+          "summary_3d": "BOND YIELD RATES",
+          "description_kr": "채권수익률은 '나라에 돈을 빌려주면 이자를 얼마나 받을 수 있는지'를 보여줘요. 미국 10년물 국채 수익률이 4%라면, 미국 정부에 돈을 10년간 빌려주면 매년 4%의 이자를 받는다는 뜻이에요. 이게 중요한 이유는 모든 금리의 기준이 되기 때문이에요. 주택담보대출 금리, 기업 대출 금리 모두 여기에 영향을 받아요.",
+          "hidden_meaning_kr": "채권수익률이 오르면 채권 가격은 떨어져요. 반대 관계예요. 그리고 '장단기 금리차'가 중요해요. 보통 10년짜리가 2년짜리보다 금리가 높은데, 이게 뒤집히면(2년이 더 높으면) '수익률 곡선 역전'이라고 해요. 역사적으로 이런 현상 후 1~2년 내에 경기침체가 왔어요.",
+          "action_hint_kr": "채권수익률이 높을 때 채권을 사면 좋은 이자 수익을 확보할 수 있어요. 금리 인하가 예상되면 장기 채권에 투자하면 가격 상승으로 추가 수익도 기대할 수 있어요. 장단기 금리차 역전이 나타나면 경기침체를 대비하여 안전자산 비중을 높이세요.",
+          "value": "미국 10년: 4.03% / 단기(3M): 3.59%",
+          "trend": "down",
+          "time_horizon": "daily",
+          "sources": [
+            {
+              "name": "U.S. Treasury",
+              "url": "https://www.treasury.gov/resource-center/data-chart-center/interest-rates/",
+              "date": "2025-09",
+              "type": "official"
+            },
+            {
+              "name": "FRED - 10Y Treasury",
+              "url": "https://fred.stlouisfed.org/series/DGS10",
+              "date": "2025-09",
+              "type": "official"
+            },
+            {
+              "name": "한국은행 채권금리",
+              "url": "https://ecos.bok.or.kr/",
+              "date": "2025-09",
+              "type": "official"
+            }
+          ],
+          "reliability": {
+            "score": 10,
+            "basis": "실시간 시장 데이터",
+            "freshness": "daily",
+            "factOrOpinion": "fact"
+          },
+          "related": [
+            "interest_rate",
+            "central_bank",
+            "stock_index",
+            "recession",
+            "fiscal_policy"
+          ]
+        },
+        {
+          "id": "forex",
+          "name": "FOREX",
+          "name_kr": "환율",
+          "summary_3d": "FOREIGN EXCHANGE",
+          "description_kr": "환율은 우리나라 돈과 외국 돈을 바꾸는 비율이에요. 1달러에 1,300원이면 달러 1장을 사려면 1,300원이 필요하다는 뜻이에요. 환율이 올라가면(원화 약세) 해외여행이 비싸지고, 수입품 가격이 올라가요. 반대로 환율이 내려가면(원화 강세) 해외여행이 싸지고, 수출기업은 힘들어져요.",
+          "hidden_meaning_kr": "환율은 단순히 두 나라 돈의 교환비율이 아니에요. 그 나라 경제의 건강상태를 보여주는 체온계 같은 거예요. 환율이 급등하면 외국인 투자자들이 돈을 빼가고 있다는 신호일 수 있어요. 또 달러 강세는 신흥국에 특히 부담이 되는데, 달러로 빌린 빚을 갚기가 더 어려워지기 때문이에요.",
+          "action_hint_kr": "해외주식이나 달러 자산에 투자할 때는 환율도 고려해야 해요. 환율이 높을 때(원화 약세) 달러 자산을 사면 나중에 환율이 떨어졌을 때 환차손이 생길 수 있어요. 환헤지 상품을 활용하거나, 달러 적립식으로 분산 매수하는 전략을 쓰세요.",
+          "value": "USD/KRW: 1,443 / EUR/USD: 1.179",
+          "trend": "down",
+          "time_horizon": "daily",
+          "sources": [
+            {
+              "name": "서울외국환중개",
+              "url": "https://www.smbs.biz/",
+              "date": "2025-09",
+              "type": "official"
+            },
+            {
+              "name": "FRED - USD/KRW",
+              "url": "https://fred.stlouisfed.org/series/DEXKOUS",
+              "date": "2025-09",
+              "type": "official"
+            },
+            {
+              "name": "한국은행 환율정보",
+              "url": "https://www.bok.or.kr/portal/main/contents.do?menuNo=200091",
+              "date": "2025-09",
+              "type": "official"
+            }
+          ],
+          "reliability": {
+            "score": 10,
+            "basis": "실시간 외환시장 데이터",
+            "freshness": "daily",
+            "factOrOpinion": "fact"
+          },
+          "related": [
+            "interest_rate",
+            "trade_policy",
+            "commodities",
+            "geopolitical",
+            "central_bank"
+          ]
+        },
+        {
+          "id": "commodities",
+          "name": "COMMODITIES",
+          "name_kr": "원자재",
+          "summary_3d": "COMMODITY PRICES",
+          "description_kr": "원자재는 모든 물건의 재료예요. 석유, 금, 구리, 밀, 옥수수 같은 것들이죠. 원유 가격이 오르면 기름값이 비싸지고, 택배비, 항공료도 올라가요. 밀 가격이 오르면 빵 가격이 올라가요. 이렇게 원자재 가격은 우리 생활 물가에 직접 영향을 줘요.",
+          "hidden_meaning_kr": "금 가격이 오르는 건 보통 불안한 신호예요. 사람들이 불안하면 안전자산인 금으로 몰리거든요. 구리는 '닥터 코퍼'라는 별명이 있어요. 구리가 건설, 전자제품 등 산업 전반에 쓰이기 때문에 구리 가격이 경기를 진단해준다는 뜻이에요. 구리가 오르면 경기 좋다는 신호, 내리면 경기 둔화 신호예요.",
+          "action_hint_kr": "인플레이션 시기에는 원자재가 좋은 헤지(위험회피) 수단이 될 수 있어요. 직접 원자재를 사기 어려우니 원자재 ETF(예: GLD, USO)를 활용하세요. 금은 포트폴리오의 5~10%를 보험처럼 갖고 있으면 위기 때 도움이 될 수 있어요.",
+          "value": "WTI 원유: $66.22 / 금: $5,256/oz",
+          "trend": "stable",
+          "time_horizon": "daily",
+          "sources": [
+            {
+              "name": "CME Group",
+              "url": "https://www.cmegroup.com/markets/energy.html",
+              "date": "2025-09",
+              "type": "official"
+            },
+            {
+              "name": "World Bank Commodity Prices",
+              "url": "https://www.worldbank.org/en/research/commodity-markets",
+              "date": "2025-09",
+              "type": "research"
+            },
+            {
+              "name": "FRED - Crude Oil Prices",
+              "url": "https://fred.stlouisfed.org/series/DCOILWTICO",
+              "date": "2025-09",
+              "type": "official"
+            }
+          ],
+          "reliability": {
+            "score": 10,
+            "basis": "실시간 선물시장 데이터",
+            "freshness": "daily",
+            "factOrOpinion": "fact"
+          },
+          "related": [
+            "cpi",
+            "energy",
+            "materials",
+            "geopolitical",
+            "forex"
+          ]
+        },
+        {
+          "id": "crypto",
+          "name": "CRYPTO",
+          "name_kr": "암호화폐",
+          "summary_3d": "CRYPTOCURRENCY",
+          "description_kr": "암호화폐는 블록체인이라는 기술로 만들어진 디지털 돈이에요. 비트코인이 가장 유명하고, 이더리움, 리플 등 수천 가지가 있어요. 은행 없이 인터넷으로 직접 돈을 보낼 수 있다는 게 핵심이에요. 하지만 가격 변동이 매우 심해서 하루에 10~20% 오르내리기도 해요.",
+          "hidden_meaning_kr": "비트코인은 '디지털 금'이라고 불리지만, 실제로는 금보다 훨씬 변동성이 커요. 기관투자자들이 들어오면서 전통 금융시장과의 상관관계가 높아졌어요. 즉, 주식이 떨어지면 코인도 같이 떨어지는 경우가 많아졌어요. '탈중앙화'가 핵심 가치인데, 실제로는 소수의 큰 손(고래)이 시장을 좌우하는 경우가 많아요.",
+          "action_hint_kr": "암호화폐 투자는 전체 투자금의 5% 이하로 제한하는 게 안전해요. 잃어도 괜찮은 돈만 넣으세요. 비트코인 반감기(약 4년 주기) 전후로 가격이 크게 움직이는 패턴이 있으니 참고하세요. 레버리지 거래는 초보자에게 매우 위험해요.",
+          "value": "BTC: $64,815 / ETH: $1,859",
+          "trend": "down",
+          "time_horizon": "daily",
+          "sources": [
+            {
+              "name": "CoinMarketCap",
+              "url": "https://coinmarketcap.com/",
+              "date": "2025-09",
+              "type": "news"
+            },
+            {
+              "name": "CoinGecko",
+              "url": "https://www.coingecko.com/",
+              "date": "2025-09",
+              "type": "news"
+            },
+            {
+              "name": "Glassnode",
+              "url": "https://glassnode.com/",
+              "date": "2025-09",
+              "type": "research"
+            }
+          ],
+          "reliability": {
+            "score": 6,
+            "basis": "시장 데이터는 정확하나 가격 예측 불확실성 매우 높음",
+            "freshness": "daily",
+            "factOrOpinion": "fact"
+          },
+          "related": [
+            "volatility",
+            "regulation",
+            "tech",
+            "forex",
+            "stock_index"
+          ]
+        },
+        {
+          "id": "volatility",
+          "name": "VOLATILITY",
+          "name_kr": "변동성지수",
+          "summary_3d": "VOLATILITY INDEX",
+          "description_kr": "변동성지수(VIX)는 '공포지수'라고도 불려요. 앞으로 30일 동안 주식시장이 얼마나 출렁거릴지를 나타내요. 보통 15~20이면 평온한 상태, 30 이상이면 불안한 상태, 40 이상이면 공포 상태예요. 사람들이 불안해하면 이 숫자가 올라가요.",
+          "hidden_meaning_kr": "VIX가 높다고 무조건 나쁜 건 아니에요. 역설적으로 VIX가 극단적으로 높을 때(40 이상) 주식을 샀으면 장기적으로 좋은 수익을 낸 경우가 많아요. 반대로 VIX가 매우 낮을 때(12 이하)는 시장이 '너무 안일하다'는 경고일 수 있어요. 폭풍 전의 고요함인 셈이죠.",
+          "action_hint_kr": "VIX가 30 이상으로 치솟을 때 패닉에 빠지지 마세요. 오히려 장기 투자자에게는 기회일 수 있어요. VIX가 매우 낮을 때 포트폴리오 리스크를 점검하고, 헤지 전략을 세워두면 좋아요. VIX는 직접 투자 대상이 아니라 참고 지표로 활용하세요.",
+          "value": "VIX: 21.01",
+          "trend": "up",
+          "time_horizon": "daily",
+          "sources": [
+            {
+              "name": "CBOE VIX Index",
+              "url": "https://www.cboe.com/tradable_products/vix/",
+              "date": "2025-09",
+              "type": "official"
+            },
+            {
+              "name": "FRED - VIX",
+              "url": "https://fred.stlouisfed.org/series/VIXCLS",
+              "date": "2025-09",
+              "type": "official"
+            },
+            {
+              "name": "Yahoo Finance VIX",
+              "url": "https://finance.yahoo.com/quote/%5EVIX/",
+              "date": "2025-09",
+              "type": "news"
+            }
+          ],
+          "reliability": {
+            "score": 9,
+            "basis": "실시간 옵션시장 데이터 기반 산출",
+            "freshness": "daily",
+            "factOrOpinion": "fact"
+          },
+          "related": [
+            "stock_index",
+            "bond_yield",
+            "geopolitical",
+            "black_swan",
+            "recession"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "policy",
+      "name": "POLICY",
+      "name_kr": "정책",
+      "summary_3d": "ECONOMIC POLICY",
+      "color": [
+        0.9,
+        0.8,
+        0.15
+      ],
+      "branches": [
+        {
+          "id": "central_bank",
+          "name": "CENTRAL BANK",
+          "name_kr": "중앙은행",
+          "summary_3d": "CENTRAL BANK POLICY",
+          "description_kr": "중앙은행은 나라의 '돈 관리자'예요. 미국에는 연준(Fed), 한국에는 한국은행이 있어요. 기준금리를 올리거나 내려서 경제 속도를 조절해요. 경제가 너무 뜨거우면(물가 상승) 금리를 올려서 식히고, 경제가 얼어붙으면 금리를 내려서 돈이 돌게 해요. 돈을 찍어내는(양적완화) 것도 중앙은행의 역할이에요.",
+          "hidden_meaning_kr": "중앙은행 총재의 한마디가 시장을 흔들어요. '매파적'(금리 올릴 거야) 발언이면 시장이 긴장하고, '비둘기파적'(금리 내릴 수도 있어) 발언이면 시장이 기뻐해요. 그래서 중앙은행은 말을 매우 조심하는데, 이걸 '포워드 가이던스'라고 해요. 실제 금리 결정보다 말 한마디가 더 큰 영향을 줄 때가 많아요.",
+          "action_hint_kr": "FOMC(미국) 회의나 한국은행 금통위 일정을 캘린더에 넣어두세요. 회의 결과와 성명서를 확인하면 앞으로의 금리 방향을 알 수 있어요. '점도표'라는 걸 보면 위원들이 향후 금리를 어떻게 예상하는지 알 수 있어요.",
+          "value": "한은: 1.00% / Fed: 3.64%",
+          "trend": "stable",
+          "time_horizon": "quarterly",
+          "sources": [
+            {
+              "name": "Federal Reserve",
+              "url": "https://www.federalreserve.gov/monetarypolicy.htm",
+              "date": "2025-09",
+              "type": "official"
+            },
+            {
+              "name": "한국은행",
+              "url": "https://www.bok.or.kr/portal/main/main.do",
+              "date": "2025-09",
+              "type": "official"
+            },
+            {
+              "name": "ECB",
+              "url": "https://www.ecb.europa.eu/mopo/html/index.en.html",
+              "date": "2025-09",
+              "type": "official"
+            }
+          ],
+          "reliability": {
+            "score": 10,
+            "basis": "중앙은행 공식 발표 및 의사록",
+            "freshness": "quarterly",
+            "factOrOpinion": "fact"
+          },
+          "related": [
+            "interest_rate",
+            "cpi",
+            "bond_yield",
+            "forex",
+            "fiscal_policy"
+          ]
+        },
+        {
+          "id": "fiscal_policy",
+          "name": "FISCAL POLICY",
+          "name_kr": "재정정책",
+          "summary_3d": "FISCAL POLICY",
+          "description_kr": "재정정책은 정부가 돈을 어떻게 쓰고 어떻게 모을지에 대한 계획이에요. 정부가 도로를 만들고, 군대를 유지하고, 복지 혜택을 주는 데 쓰는 돈(세출)과 세금으로 모으는 돈(세입)을 말해요. 경기가 나쁠 때 정부가 돈을 많이 쓰면(재정확장) 경제를 살리는 효과가 있어요.",
+          "hidden_meaning_kr": "정부가 돈을 쓰면 당장은 경기가 좋아지지만, 그 돈은 결국 빚(국채 발행)이거나 미래 세금이에요. '재정적자'가 커지면 나라 신용등급이 떨어질 수 있고, 그러면 국채 금리가 올라가요. 또 정부 지출의 '승수효과'가 중요해요. 인프라 투자는 승수가 높고(1.5배 이상), 일시적 보조금은 승수가 낮아요(0.5배).",
+          "action_hint_kr": "정부 예산안과 추경 뉴스를 주목하세요. 대규모 인프라 투자 계획이 발표되면 건설, 철강, 시멘트 관련 기업이 수혜를 받아요. 재정적자가 급증하면 국채 수익률 상승, 원화 약세가 올 수 있으니 환율 변동에 대비하세요.",
+          "value": "미국 재정적자: GDP 대비 -6.3%",
+          "trend": "down",
+          "time_horizon": "annual",
+          "sources": [
+            {
+              "name": "Congressional Budget Office",
+              "url": "https://www.cbo.gov/topics/budget",
+              "date": "2025-09",
+              "type": "official"
+            },
+            {
+              "name": "U.S. Treasury Fiscal Data",
+              "url": "https://fiscaldata.treasury.gov/",
+              "date": "2025-09",
+              "type": "official"
+            },
+            {
+              "name": "기획재정부",
+              "url": "https://www.moef.go.kr/",
+              "date": "2025-09",
+              "type": "official"
+            }
+          ],
+          "reliability": {
+            "score": 9,
+            "basis": "정부 공식 예산 데이터",
+            "freshness": "quarterly",
+            "factOrOpinion": "fact"
+          },
+          "related": [
+            "central_bank",
+            "tax_policy",
+            "bond_yield",
+            "debt_crisis",
+            "gdp"
+          ]
+        },
+        {
+          "id": "tax_policy",
+          "name": "TAX POLICY",
+          "name_kr": "세금정책",
+          "summary_3d": "TAX POLICY",
+          "description_kr": "세금정책은 정부가 '누구에게 얼마나 세금을 걷을까'를 정하는 거예요. 소득세, 법인세, 부가가치세, 재산세 등 다양한 세금이 있어요. 세금을 많이 걷으면 정부 지출에 쓸 돈이 많아지지만, 사람들과 기업의 부담이 커져요. 세금을 줄이면 당장 지갑이 두꺼워지지만 정부 살림은 빠듯해져요.",
+          "hidden_meaning_kr": "법인세를 낮추면 기업 이익이 늘어서 주가에 긍정적이에요. 하지만 그 혜택이 직원 월급 인상이나 투자로 이어지지 않고 자사주 매입에만 쓰일 수도 있어요. 양도소득세가 강화되면 부동산이나 주식 매도가 줄어들어 시장 유동성이 낮아질 수 있어요. 세금 정책은 항상 '누구에게 유리한가'를 따져봐야 해요.",
+          "action_hint_kr": "연말정산, 금융소득 종합과세 기준 등을 미리 확인하세요. 세금 정책 변화가 예고되면 시행 전에 대응 전략을 세우세요. 예를 들어 양도소득세 인상이 예고되면 시행 전에 매도를 고려할 수 있어요. 절세 계좌(ISA, 연금저축)를 적극 활용하세요.",
+          "value": "미국 법인세: 21% / 한국 법인세: 최고 24%",
+          "trend": "stable",
+          "time_horizon": "annual",
+          "sources": [
+            {
+              "name": "IRS",
+              "url": "https://www.irs.gov/",
+              "date": "2025-09",
+              "type": "official"
+            },
+            {
+              "name": "OECD Tax Database",
+              "url": "https://www.oecd.org/tax/tax-policy/tax-database/",
+              "date": "2025-09",
+              "type": "research"
+            },
+            {
+              "name": "국세청",
+              "url": "https://www.nts.go.kr/",
+              "date": "2025-09",
+              "type": "official"
+            }
+          ],
+          "reliability": {
+            "score": 9,
+            "basis": "공식 세법 및 정부 발표",
+            "freshness": "annual",
+            "factOrOpinion": "fact"
+          },
+          "related": [
+            "fiscal_policy",
+            "stock_index",
+            "real_estate",
+            "consumer",
+            "regulation"
+          ]
+        },
+        {
+          "id": "regulation",
+          "name": "REGULATION",
+          "name_kr": "규제",
+          "summary_3d": "REGULATION",
+          "description_kr": "규제는 정부가 기업이나 시장에 '이건 하면 안 돼', '이건 이렇게 해'라고 규칙을 정하는 거예요. 환경규제, 금융규제, 독점규제 등이 있어요. 규제가 강하면 소비자를 보호하고 공정한 경쟁을 만들지만, 기업 입장에서는 비용이 늘어나고 혁신이 느려질 수 있어요.",
+          "hidden_meaning_kr": "새로운 규제가 생기면 단기적으로는 해당 산업 주가가 떨어지지만, 장기적으로는 건전한 기업만 살아남아서 산업이 더 튼튼해지기도 해요. 규제 완화가 항상 좋은 것도 아니에요. 2008년 금융위기는 금융규제가 너무 느슨했기 때문이에요. 규제의 핵심은 '적절한 균형'이에요.",
+          "action_hint_kr": "특정 산업에 새로운 규제가 생기면 그 산업의 주식은 단기 하락할 수 있지만, 규제를 잘 충족하는 기업은 오히려 경쟁 우위를 갖게 돼요. 환경규제 강화 흐름은 장기적으로 친환경 기업에 기회가 돼요. 규제 뉴스를 보면 '누가 피해를 보고 누가 이익을 보는지'를 생각해보세요.",
+          "value": "미국 반독점 소송 진행중 / 한국 플랫폼 규제 강화",
+          "trend": "up",
+          "time_horizon": "quarterly",
+          "sources": [
+            {
+              "name": "SEC",
+              "url": "https://www.sec.gov/",
+              "date": "2025-09",
+              "type": "official"
+            },
+            {
+              "name": "공정거래위원회",
+              "url": "https://www.ftc.go.kr/",
+              "date": "2025-09",
+              "type": "official"
+            },
+            {
+              "name": "금융위원회",
+              "url": "https://www.fsc.go.kr/",
+              "date": "2025-09",
+              "type": "official"
+            }
+          ],
+          "reliability": {
+            "score": 8,
+            "basis": "공식 규제기관 발표, 시행 시기 불확실성 존재",
+            "freshness": "quarterly",
+            "factOrOpinion": "fact"
+          },
+          "related": [
+            "tech",
+            "financials",
+            "crypto",
+            "tax_policy",
+            "trade_policy"
+          ]
+        },
+        {
+          "id": "trade_policy",
+          "name": "TRADE POLICY",
+          "name_kr": "무역정책",
+          "summary_3d": "TRADE POLICY",
+          "description_kr": "무역정책은 나라 사이에 물건을 사고파는 규칙이에요. 관세(수입품에 붙이는 세금), FTA(자유무역협정), 수출입 규제 등이 포함돼요. 관세를 높이면 수입품이 비싸져서 국내 기업을 보호할 수 있지만, 소비자는 비싼 가격을 내야 해요. 무역분쟁이 일어나면 글로벌 경제가 불안해져요.",
+          "hidden_meaning_kr": "관세는 보복을 부르는 경우가 많아요. A국이 관세를 올리면 B국도 올리고, 결국 양쪽 다 손해를 보는 '무역전쟁'이 돼요. 또 '리쇼어링'(해외 공장을 자국으로 들여오기) 트렌드가 강해지고 있는데, 이건 단기적으로 비용이 올라가지만 장기적으로 공급망 안정성을 높여줘요.",
+          "action_hint_kr": "미중 무역갈등 뉴스를 주시하세요. 관세가 높아지면 수출 의존도가 높은 한국 기업(반도체, 자동차)이 영향을 받아요. 하지만 공급망 재편으로 한국이 대안 생산기지가 되면 오히려 기회가 될 수 있어요. FTA 체결 뉴스가 나오면 해당 국가와 교역이 많은 기업을 주목하세요.",
+          "value": "미중 관세율: 상호 25% / 한미 FTA 유지",
+          "trend": "up",
+          "time_horizon": "quarterly",
+          "sources": [
+            {
+              "name": "USTR",
+              "url": "https://ustr.gov/",
+              "date": "2025-09",
+              "type": "official"
+            },
+            {
+              "name": "WTO",
+              "url": "https://www.wto.org/",
+              "date": "2025-09",
+              "type": "official"
+            },
+            {
+              "name": "산업통상자원부",
+              "url": "https://www.motie.go.kr/",
+              "date": "2025-09",
+              "type": "official"
+            }
+          ],
+          "reliability": {
+            "score": 8,
+            "basis": "공식 정부 발표, 협상 과정은 불투명",
+            "freshness": "quarterly",
+            "factOrOpinion": "fact"
+          },
+          "related": [
+            "forex",
+            "geopolitical",
+            "industrial",
+            "commodities",
+            "regulation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sectors",
+      "name": "SECTORS",
+      "name_kr": "산업섹터",
+      "summary_3d": "INDUSTRY SECTORS",
+      "color": [
+        0.15,
+        0.8,
+        0.3
+      ],
+      "branches": [
+        {
+          "id": "tech",
+          "name": "TECH",
+          "name_kr": "기술",
+          "summary_3d": "TECHNOLOGY SECTOR",
+          "description_kr": "기술 섹터는 IT, 소프트웨어, 반도체, 인터넷 서비스 회사들이에요. 애플, 삼성전자, 구글, 마이크로소프트 같은 회사들이죠. 이 분야는 혁신이 빠르고 성장 가능성이 크지만, 그만큼 변동성도 커요. 최근에는 AI(인공지능)가 이 섹터의 가장 큰 화두예요.",
+          "hidden_meaning_kr": "기술주의 주가는 미래 기대를 많이 반영해요. 그래서 실적이 좋아도 '기대에 못 미치면' 주가가 떨어지는 경우가 많아요. 또 기술 섹터 내에서도 성격이 매우 달라요. 반도체는 경기 순환형이고, 소프트웨어는 구독 모델이라 경기 방어적이에요. AI 붐이 실제 수익으로 이어지는지도 지켜봐야 해요.",
+          "action_hint_kr": "기술주 투자는 '성장주'에 해당해요. 금리가 높은 시기에는 불리하고 금리가 낮을 때 유리해요. 개별 기업보다 기술 섹터 ETF(QQQ, KODEX IT)로 분산 투자하는 것이 초보자에게 안전해요. AI 관련 투자는 실제 매출이 나는 기업 위주로 보세요.",
+          "value": "NASDAQ: 22,627 / 반도체(SOX): 8,213",
+          "trend": "down",
+          "time_horizon": "daily",
+          "sources": [
+            {
+              "name": "Nasdaq",
+              "url": "https://www.nasdaq.com/",
+              "date": "2025-09",
+              "type": "official"
+            },
+            {
+              "name": "Gartner IT Research",
+              "url": "https://www.gartner.com/en/information-technology",
+              "date": "2025-09",
+              "type": "research"
+            },
+            {
+              "name": "WSTS Semiconductor Data",
+              "url": "https://www.wsts.org/",
+              "date": "2025-09",
+              "type": "research"
+            }
+          ],
+          "reliability": {
+            "score": 8,
+            "basis": "실시간 시장 데이터 + 산업 보고서",
+            "freshness": "daily",
+            "factOrOpinion": "fact"
+          },
+          "related": [
+            "stock_index",
+            "regulation",
+            "crypto",
+            "consumer",
+            "industrial"
+          ]
+        },
+        {
+          "id": "energy",
+          "name": "ENERGY",
+          "name_kr": "에너지",
+          "summary_3d": "ENERGY SECTOR",
+          "description_kr": "에너지 섹터는 석유, 천연가스, 석탄 같은 전통 에너지와 태양광, 풍력 같은 신재생 에너지를 생산하는 회사들이에요. 엑슨모빌, SK이노베이션 같은 회사가 대표적이에요. 우리 생활의 모든 곳에 에너지가 필요하기 때문에 경제에서 아주 중요한 위치를 차지해요.",
+          "hidden_meaning_kr": "에너지 기업의 주가는 유가에 크게 좌우돼요. 하지만 OPEC(석유수출국기구)의 생산량 결정이 유가를 조종하기 때문에 순수한 시장 원리로만 움직이지 않아요. 또 ESG(환경·사회·지배구조) 트렌드로 화석연료 기업에서 돈을 빼서 신재생에너지로 옮기는 흐름이 커지고 있어요. 이 에너지 전환은 10~20년에 걸친 메가트렌드예요.",
+          "action_hint_kr": "유가 상승기에는 에너지 기업 주식이 좋지만, 장기적으로는 에너지 전환에 주목하세요. 신재생에너지 ETF(ICLN, KODEX 신재생에너지)도 고려해보세요. 에너지 기업은 배당을 많이 주는 경우가 많아서 배당 투자 관점에서도 매력적이에요.",
+          "value": "WTI: $66.22 / 에너지 ETF(XLE): $55.15",
+          "trend": "up",
+          "time_horizon": "daily",
+          "sources": [
+            {
+              "name": "EIA",
+              "url": "https://www.eia.gov/",
+              "date": "2025-09",
+              "type": "official"
+            },
+            {
+              "name": "OPEC",
+              "url": "https://www.opec.org/opec_web/en/",
+              "date": "2025-09",
+              "type": "official"
+            },
+            {
+              "name": "IEA",
+              "url": "https://www.iea.org/",
+              "date": "2025-09",
+              "type": "research"
+            }
+          ],
+          "reliability": {
+            "score": 9,
+            "basis": "공식 에너지 기관 데이터",
+            "freshness": "monthly",
+            "factOrOpinion": "fact"
+          },
+          "related": [
+            "commodities",
+            "geopolitical",
+            "cpi",
+            "materials",
+            "regulation"
+          ]
+        },
+        {
+          "id": "healthcare",
+          "name": "HEALTHCARE",
+          "name_kr": "헬스케어",
+          "summary_3d": "HEALTHCARE SECTOR",
+          "description_kr": "헬스케어 섹터는 제약, 바이오, 의료기기, 병원 회사들이에요. 사람들이 아프면 경기가 좋든 나쁘든 병원에 가야 하니까 '경기방어주'로 불려요. 최근에는 바이오테크(생명공학)가 주목받고 있는데, 신약 개발이 성공하면 큰 수익을 낼 수 있지만 실패하면 투자금을 잃을 수도 있어요.",
+          "hidden_meaning_kr": "헬스케어는 안정적이지만 '바이오'는 완전히 다른 세계예요. 바이오 회사의 주가는 임상시험 결과에 따라 하루에 50% 오르거나 80% 떨어질 수 있어요. 또 고령화가 전 세계적 트렌드라서 헬스케어 수요는 장기적으로 계속 늘어날 거예요. 미국의 경우 GDP의 18%가 의료비인데, 이 비중이 계속 커지고 있어요.",
+          "action_hint_kr": "초보자는 개별 바이오주보다 헬스케어 ETF(XLV, KODEX 헬스케어)가 안전해요. 고령화 수혜주(의료기기, 제약)는 장기 투자에 적합해요. 바이오주에 투자할 때는 임상 3상 통과 여부가 핵심이니 FDA 발표 일정을 확인하세요.",
+          "value": "헬스케어 ETF(XLV): $158.54",
+          "trend": "up",
+          "time_horizon": "daily",
+          "sources": [
+            {
+              "name": "FDA",
+              "url": "https://www.fda.gov/",
+              "date": "2025-09",
+              "type": "official"
+            },
+            {
+              "name": "WHO",
+              "url": "https://www.who.int/data",
+              "date": "2025-09",
+              "type": "official"
+            },
+            {
+              "name": "식품의약품안전처",
+              "url": "https://www.mfds.go.kr/",
+              "date": "2025-09",
+              "type": "official"
+            }
+          ],
+          "reliability": {
+            "score": 8,
+            "basis": "공식 의료 기관 데이터 + 시장 데이터",
+            "freshness": "monthly",
+            "factOrOpinion": "fact"
+          },
+          "related": [
+            "regulation",
+            "consumer_conf",
+            "stock_index",
+            "tech",
+            "consumer"
+          ]
+        },
+        {
+          "id": "financials",
+          "name": "FINANCIALS",
+          "name_kr": "금융",
+          "summary_3d": "FINANCIAL SECTOR",
+          "description_kr": "금융 섹터는 은행, 보험사, 증권사, 자산운용사 같은 돈을 다루는 회사들이에요. JP모건, KB금융 같은 회사가 대표적이에요. 금융 섹터는 경제의 '혈관' 같은 존재예요. 돈이 원활하게 돌아야 경제가 건강한데, 그 역할을 금융회사들이 해요.",
+          "hidden_meaning_kr": "은행은 금리가 올라갈 때 돈을 더 많이 벌어요. 예금 금리보다 대출 금리를 더 많이 올릴 수 있거든요(예대마진). 하지만 금리가 너무 오르면 대출자들이 돈을 못 갚아서 부실채권이 늘어나요. 또 '대마불사'(too big to fail)라는 개념이 있어서 대형 은행은 망해도 정부가 살려줄 가능성이 높아요.",
+          "action_hint_kr": "금리 인상기에는 은행주가 유리해요. 보험주는 금리에 민감하면서도 방어적인 성격이 있어요. 금융위기 징후(부실채권 급증, 은행 간 대출 금리 급등)가 보이면 금융주를 줄이세요. 한국 금융지주 회사들은 배당률이 높은 편이에요.",
+          "value": "금융 ETF(XLF): $50.73 / KB금융: 168,700원",
+          "trend": "down",
+          "time_horizon": "daily",
+          "sources": [
+            {
+              "name": "FDIC",
+              "url": "https://www.fdic.gov/",
+              "date": "2025-09",
+              "type": "official"
+            },
+            {
+              "name": "금융감독원",
+              "url": "https://www.fss.or.kr/",
+              "date": "2025-09",
+              "type": "official"
+            },
+            {
+              "name": "BIS",
+              "url": "https://www.bis.org/statistics/index.htm",
+              "date": "2025-09",
+              "type": "research"
+            }
+          ],
+          "reliability": {
+            "score": 9,
+            "basis": "금융 감독기관 공식 데이터",
+            "freshness": "quarterly",
+            "factOrOpinion": "fact"
+          },
+          "related": [
+            "interest_rate",
+            "central_bank",
+            "bond_yield",
+            "regulation",
+            "systemic"
+          ]
+        },
+        {
+          "id": "real_estate",
+          "name": "REAL ESTATE",
+          "name_kr": "부동산",
+          "summary_3d": "REAL ESTATE",
+          "description_kr": "부동산 섹터는 주택, 상업용 건물, 리츠(REITs) 등을 포함해요. 한국에서는 '부동산 = 재산'이라는 인식이 강해서 경제에서 차지하는 비중이 매우 커요. 부동산 가격은 금리, 인구, 정부정책, 경기 상황 등 여러 요인에 영향을 받아요.",
+          "hidden_meaning_kr": "부동산은 '레버리지'(빚)를 많이 쓰는 자산이에요. 3억짜리 집을 2억 대출받아 사면 집값이 10% 오를 때 내 돈 1억 기준으로는 30% 수익이에요. 하지만 반대로 집값이 10% 떨어지면 30% 손해예요. 금리가 오르면 이자 부담이 커져서 부동산 시장이 식어요. 또 인구 감소 추세는 장기적으로 부동산 수요를 줄일 수 있어요.",
+          "action_hint_kr": "부동산은 금리와 밀접해요. 금리 인하기에는 부동산이 강세를 보일 가능성이 높아요. 직접 부동산 투자가 부담스러우면 리츠(REITs) ETF를 통해 간접 투자할 수 있어요. DSR(총부채원리금상환비율) 규제를 확인해서 대출 한도를 미리 파악해두세요.",
+          "value": "부동산 ETF(XLRE): $43.61",
+          "trend": "stable",
+          "time_horizon": "monthly",
+          "sources": [
+            {
+              "name": "한국부동산원",
+              "url": "https://www.reb.or.kr/",
+              "date": "2025-09",
+              "type": "official"
+            },
+            {
+              "name": "S&P Case-Shiller",
+              "url": "https://www.spglobal.com/spdji/en/index-family/indicators/sp-corelogic-case-shiller/",
+              "date": "2025-09",
+              "type": "research"
+            },
+            {
+              "name": "FRED - House Price Index",
+              "url": "https://fred.stlouisfed.org/series/CSUSHPISA",
+              "date": "2025-09",
+              "type": "official"
+            }
+          ],
+          "reliability": {
+            "score": 9,
+            "basis": "공식 부동산 기관 데이터",
+            "freshness": "monthly",
+            "factOrOpinion": "fact"
+          },
+          "related": [
+            "interest_rate",
+            "central_bank",
+            "cpi",
+            "debt_crisis",
+            "consumer_conf"
+          ]
+        },
+        {
+          "id": "consumer",
+          "name": "CONSUMER",
+          "name_kr": "소비재",
+          "summary_3d": "CONSUMER GOODS",
+          "description_kr": "소비재 섹터는 우리가 매일 사용하는 물건을 만드는 회사들이에요. 두 가지로 나뉘는데, '필수소비재'(식품, 음료, 생필품 - P&G, CJ제일제당)와 '임의소비재'(자동차, 명품, 외식 - 테슬라, 현대차)가 있어요. 필수소비재는 경기와 관계없이 꾸준히 팔리고, 임의소비재는 경기에 민감해요.",
+          "hidden_meaning_kr": "필수소비재는 경기침체 때 버틸 수 있는 '방패' 같은 존재예요. 하지만 큰 성장은 기대하기 어려워요. 임의소비재는 소비자 심리에 매우 민감해요. 경기가 좋으면 사람들이 차를 바꾸고 명품을 사지만, 불안하면 지갑을 닫아요. '립스틱 효과'라는 게 있는데, 경기가 나빠도 작은 사치(립스틱, 커피)는 줄이지 않는다는 거예요.",
+          "action_hint_kr": "경기 불확실할 때는 필수소비재(음식, 생필품)에 투자하고, 경기 회복이 보이면 임의소비재(자동차, 여행)로 전환해보세요. 소비 트렌드 변화를 읽는 게 중요해요. 요즘은 '가심비'(가격 대비 심리적 만족), MZ세대 소비 패턴에 주목하세요.",
+          "value": "필수소비재(XLP): $88.97 / 임의소비재(XLY): $114.99",
+          "trend": "down",
+          "time_horizon": "daily",
+          "sources": [
+            {
+              "name": "U.S. Census Bureau Retail Sales",
+              "url": "https://www.census.gov/retail/index.html",
+              "date": "2025-09",
+              "type": "official"
+            },
+            {
+              "name": "통계청 소매판매액",
+              "url": "https://kostat.go.kr/",
+              "date": "2025-09",
+              "type": "official"
+            },
+            {
+              "name": "Nielsen Consumer Data",
+              "url": "https://www.nielsen.com/",
+              "date": "2025-09",
+              "type": "research"
+            }
+          ],
+          "reliability": {
+            "score": 8,
+            "basis": "공식 소매 데이터 + 기업 실적",
+            "freshness": "monthly",
+            "factOrOpinion": "fact"
+          },
+          "related": [
+            "consumer_conf",
+            "cpi",
+            "unemployment",
+            "gdp",
+            "tax_policy"
+          ]
+        },
+        {
+          "id": "industrial",
+          "name": "INDUSTRIAL",
+          "name_kr": "산업재",
+          "summary_3d": "INDUSTRIAL SECTOR",
+          "description_kr": "산업재 섹터는 공장 기계, 항공기, 건설장비, 운송 서비스를 만들거나 제공하는 회사들이에요. 보잉, 캐터필러, 현대중공업 같은 회사가 대표적이에요. 이 회사들은 다른 회사에 제품을 파는 'B2B' 비즈니스가 많아서 경기 순환에 민감해요.",
+          "hidden_meaning_kr": "산업재는 경제의 '온도계'예요. 기업들이 공장 기계를 새로 사고, 건물을 짓는 건 앞으로 경기가 좋아질 거라고 기대할 때예요. 그래서 산업재 주문이 늘어나면 경기 회복의 초기 신호일 수 있어요. 운송 관련 데이터(해운, 항공 화물량)도 경제 활동의 바로미터예요. 물건이 많이 움직이면 경제가 활발하다는 뜻이에요.",
+          "action_hint_kr": "PMI가 50을 넘어서 상승 추세일 때 산업재 투자를 고려하세요. 정부의 인프라 투자 계획이 발표되면 건설장비, 시멘트, 철강 관련 기업이 수혜를 받아요. 산업재는 경기 정점에서 가장 먼저 꺾이는 섹터 중 하나이니 경기 과열 신호가 보이면 비중을 줄이세요.",
+          "value": "산업재 ETF(XLI): $174.83 / 운송지수(DJT): 19,276",
+          "trend": "down",
+          "time_horizon": "daily",
+          "sources": [
+            {
+              "name": "U.S. Census - Durable Goods Orders",
+              "url": "https://www.census.gov/manufacturing/m3/index.html",
+              "date": "2025-09",
+              "type": "official"
+            },
+            {
+              "name": "Federal Reserve Industrial Production",
+              "url": "https://www.federalreserve.gov/releases/g17/current/",
+              "date": "2025-09",
+              "type": "official"
+            },
+            {
+              "name": "통계청 광업제조업동향조사",
+              "url": "https://kostat.go.kr/",
+              "date": "2025-09",
+              "type": "official"
+            }
+          ],
+          "reliability": {
+            "score": 9,
+            "basis": "정부 제조업 데이터",
+            "freshness": "monthly",
+            "factOrOpinion": "fact"
+          },
+          "related": [
+            "pmi",
+            "gdp",
+            "trade_policy",
+            "materials",
+            "fiscal_policy"
+          ]
+        },
+        {
+          "id": "materials",
+          "name": "MATERIALS",
+          "name_kr": "소재",
+          "summary_3d": "MATERIALS SECTOR",
+          "description_kr": "소재 섹터는 원자재를 가공해서 다른 산업에 공급하는 회사들이에요. 철강, 화학, 시멘트, 종이 등을 만드는 회사가 여기에 속해요. 포스코, BASF 같은 기업이 대표적이에요. 건물을 짓고, 자동차를 만들고, 스마트폰을 만드는 데 모두 소재가 필요해요.",
+          "hidden_meaning_kr": "소재 섹터는 '경기 순환주'의 대표예요. 경기가 좋을 때 수요가 폭발하고, 나쁠 때 급감해요. 중국의 영향이 매우 커요. 중국이 세계 철강과 시멘트의 절반 이상을 소비하기 때문에 중국 경기가 곧 소재 가격이에요. 또 전기차, 배터리 때문에 리튬, 코발트, 니켈 같은 새로운 소재의 중요성이 커지고 있어요.",
+          "action_hint_kr": "경기 초기 회복기에 소재 섹터 투자를 고려하세요. 중국 경기부양책이 나오면 소재주가 반등하는 경우가 많아요. 2차전지 소재(리튬, 양극재) 관련 기업은 전기차 성장과 함께 장기 성장이 기대돼요. 원자재 가격 변동에 따라 실적이 크게 흔들리니 분산 투자하세요.",
+          "value": "소재 ETF(XLB): $52.96 / 구리: $5.80/lb",
+          "trend": "stable",
+          "time_horizon": "daily",
+          "sources": [
+            {
+              "name": "USGS Mineral Commodity Summaries",
+              "url": "https://www.usgs.gov/centers/national-minerals-information-center",
+              "date": "2025-09",
+              "type": "official"
+            },
+            {
+              "name": "World Steel Association",
+              "url": "https://worldsteel.org/steel-topics/statistics/",
+              "date": "2025-09",
+              "type": "research"
+            },
+            {
+              "name": "LME",
+              "url": "https://www.lme.com/Metals",
+              "date": "2025-09",
+              "type": "official"
+            }
+          ],
+          "reliability": {
+            "score": 8,
+            "basis": "산업 협회 및 시장 데이터",
+            "freshness": "monthly",
+            "factOrOpinion": "fact"
+          },
+          "related": [
+            "commodities",
+            "pmi",
+            "industrial",
+            "energy",
+            "trade_policy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "risk",
+      "name": "RISK",
+      "name_kr": "리스크",
+      "summary_3d": "ECONOMIC RISKS",
+      "color": [
+        0.95,
+        0.4,
+        0.1
+      ],
+      "branches": [
+        {
+          "id": "geopolitical",
+          "name": "GEOPOLITICAL",
+          "name_kr": "지정학",
+          "summary_3d": "GEOPOLITICAL RISK",
+          "description_kr": "지정학 리스크는 국가 간의 갈등, 전쟁, 외교 문제가 경제에 미치는 위험이에요. 러시아-우크라이나 전쟁, 대만해협 긴장, 중동 분쟁 같은 게 대표적이에요. 이런 사건이 일어나면 석유 가격이 뛰고, 주식시장이 흔들리고, 무역이 막히면서 전 세계 경제가 영향을 받아요.",
+          "hidden_meaning_kr": "지정학 리스크의 핵심은 '불확실성'이에요. 시장은 나쁜 뉴스보다 불확실성을 더 싫어해요. 전쟁이 실제로 일어나면 오히려 시장이 안정되는 경우도 있어요. '소문에 사고 뉴스에 팔라'는 말이 여기서도 적용돼요. 또 지정학 위기는 항상 수혜를 받는 산업이 있어요. 방산(국방), 에너지, 식량 관련 기업이 그래요.",
+          "action_hint_kr": "지정학 위기가 고조되면 패닉 매도하지 마세요. 역사적으로 지정학 이벤트에 의한 주가 하락은 대부분 6개월 이내에 회복됐어요. 다만 에너지, 식량 관련 물가 상승에 대비하세요. 포트폴리오에 금, 달러 등 안전자산 비중을 10~15%로 유지하는 게 좋아요.",
+          "value": "지정학 리스크 지수: 상승 추세",
+          "trend": "up",
+          "time_horizon": "weekly",
+          "sources": [
+            {
+              "name": "Council on Foreign Relations",
+              "url": "https://www.cfr.org/global-conflict-tracker",
+              "date": "2025-09",
+              "type": "research"
+            },
+            {
+              "name": "Caldara-Iacoviello GPR Index",
+              "url": "https://www.matteoiacoviello.com/gpr.htm",
+              "date": "2025-09",
+              "type": "research"
+            },
+            {
+              "name": "외교부",
+              "url": "https://www.mofa.go.kr/",
+              "date": "2025-09",
+              "type": "official"
+            }
+          ],
+          "reliability": {
+            "score": 6,
+            "basis": "연구기관 분석, 정량화 어려움",
+            "freshness": "weekly",
+            "factOrOpinion": "opinion"
+          },
+          "related": [
+            "commodities",
+            "forex",
+            "volatility",
+            "energy",
+            "trade_policy"
+          ]
+        },
+        {
+          "id": "recession",
+          "name": "RECESSION",
+          "name_kr": "경기침체",
+          "summary_3d": "RECESSION RISK",
+          "description_kr": "경기침체는 경제가 쪼그라드는 거예요. 공식적으로는 GDP가 2분기 연속 마이너스 성장을 하면 경기침체라고 해요. 이때 기업 실적이 나빠지고, 사람들이 일자리를 잃고, 소비가 줄어들어요. 보통 1~2년 정도 지속되고, 그 후에 회복기가 와요. 무섭지만 자연스러운 경제 사이클의 일부예요.",
+          "hidden_meaning_kr": "경기침체가 '공식' 선언될 때쯤이면 이미 주식시장은 많이 떨어진 후예요. 시장은 항상 6~12개월 앞을 봐요. 그래서 모든 뉴스가 최악일 때가 오히려 주식 매수 기회인 경우가 많아요. 또 모든 경기침체가 같지 않아요. 2008년은 금융시스템 붕괴로 매우 심각했지만, 2020년 코로나 침체는 V자 반등이 빠르게 왔어요.",
+          "action_hint_kr": "경기침체 신호가 보이면: (1) 비상금을 늘리세요 (6~12개월치 생활비), (2) 변동금리 대출을 고정금리로 전환하세요, (3) 주식에서 경기방어주(필수소비재, 헬스케어, 유틸리티)와 채권 비중을 높이세요, (4) 직업 스킬을 업그레이드해서 고용 안정성을 높이세요.",
+          "value": "경기침체 확률: 35% (12개월 내)",
+          "trend": "stable",
+          "time_horizon": "quarterly",
+          "sources": [
+            {
+              "name": "NBER Business Cycle Dating",
+              "url": "https://www.nber.org/research/business-cycle-dating",
+              "date": "2025-09",
+              "type": "research"
+            },
+            {
+              "name": "FRED - Recession Probability",
+              "url": "https://fred.stlouisfed.org/series/RECPROUSM156N",
+              "date": "2025-09",
+              "type": "official"
+            },
+            {
+              "name": "한국개발연구원(KDI)",
+              "url": "https://www.kdi.re.kr/",
+              "date": "2025-09",
+              "type": "research"
+            }
+          ],
+          "reliability": {
+            "score": 7,
+            "basis": "경제 모델 기반 확률 추정, 정확한 예측 불가",
+            "freshness": "monthly",
+            "factOrOpinion": "estimate"
+          },
+          "related": [
+            "gdp",
+            "unemployment",
+            "leading_index",
+            "consumer_conf",
+            "volatility"
+          ]
+        },
+        {
+          "id": "debt_crisis",
+          "name": "DEBT CRISIS",
+          "name_kr": "부채위기",
+          "summary_3d": "DEBT CRISIS RISK",
+          "description_kr": "부채위기는 나라나 기업이 빌린 돈을 못 갚을 위험이에요. 카드값을 못 갚으면 신용불량자가 되듯이, 나라가 빚을 못 갚으면 '디폴트'(채무불이행)라고 해요. 미국의 국가부채는 33조 달러가 넘고, 가계부채도 역대 최고 수준이에요. 부채가 너무 많으면 금리가 조금만 올라도 이자 부담이 폭발해요.",
+          "hidden_meaning_kr": "부채 자체가 나쁜 건 아니에요. 빚을 져서 돈을 버는 수익이 이자보다 높으면 괜찮아요. 문제는 부채의 '질'이에요. 생산적 투자를 위한 부채는 괜찮지만, 소비나 부동산 투기를 위한 부채는 위험해요. 또 '부채의 눈덩이' 효과가 있어요. 빚을 갚기 위해 또 빚을 지면 구조적으로 위험해져요. 한국 가계부채 비율(GDP 대비 100% 이상)은 세계적으로 높은 편이에요.",
+          "action_hint_kr": "개인적으로는 총 부채가 연소득의 3배를 넘지 않도록 관리하세요. 투자에서는 부채비율이 높은 기업을 조심하세요(부채비율 200% 이상 주의). 금리 인상기에는 특히 부채가 많은 기업의 주식은 피하는 게 좋아요. 국가 부채 문제는 장기적으로 세금 인상이나 인플레이션으로 이어질 수 있어요.",
+          "value": "미국 국가부채: $33.5조 / 한국 가계부채: 1,870조원",
+          "trend": "up",
+          "time_horizon": "quarterly",
+          "sources": [
+            {
+              "name": "U.S. Debt Clock",
+              "url": "https://www.usdebtclock.org/",
+              "date": "2025-09",
+              "type": "news"
+            },
+            {
+              "name": "IMF Fiscal Monitor",
+              "url": "https://www.imf.org/en/Publications/FM",
+              "date": "2025-09",
+              "type": "research"
+            },
+            {
+              "name": "한국은행 가계신용",
+              "url": "https://ecos.bok.or.kr/",
+              "date": "2025-09",
+              "type": "official"
+            }
+          ],
+          "reliability": {
+            "score": 8,
+            "basis": "공식 부채 통계, 위기 발생 시점 예측은 불확실",
+            "freshness": "quarterly",
+            "factOrOpinion": "fact"
+          },
+          "related": [
+            "interest_rate",
+            "fiscal_policy",
+            "real_estate",
+            "recession",
+            "systemic"
+          ]
+        },
+        {
+          "id": "systemic",
+          "name": "SYSTEMIC",
+          "name_kr": "시스템리스크",
+          "summary_3d": "SYSTEMIC RISK",
+          "description_kr": "시스템리스크는 금융 시스템 전체가 무너질 위험이에요. 도미노처럼 하나가 쓰러지면 연쇄적으로 다 쓰러지는 거예요. 2008년 리먼브라더스 파산이 대표적인 예인데, 한 투자은행이 망하면서 전 세계 금융시장이 얼어붙었어요. 은행이 서로 돈을 빌려주지 않게 되면 경제 전체가 멈춰요.",
+          "hidden_meaning_kr": "시스템리스크의 무서운 점은 평소에는 잘 안 보인다는 거예요. 모든 게 잘 돌아가는 것처럼 보이다가 갑자기 터져요. 핵심은 금융기관 간의 '연결성'이에요. 한 곳이 무너지면 그곳에 돈을 빌려준 다른 곳도 위험해지는 연쇄반응이에요. 최근에는 '그림자 금융'(은행이 아닌 금융기관)의 리스크가 커지고 있어요. 규제 밖에 있어서 더 위험해요.",
+          "action_hint_kr": "개인이 시스템리스크를 예방할 순 없지만 대비할 수 있어요. (1) 한 금융기관에 자산을 몰아넣지 마세요 (예금자보호 한도인 5천만원을 기준으로 분산), (2) 현금이나 금을 일부 보유하세요, (3) 은행 간 금리 스프레드(TED 스프레드)가 급등하면 경고 신호예요.",
+          "value": "TED 스프레드: 0.35% (정상 범위)",
+          "trend": "stable",
+          "time_horizon": "weekly",
+          "sources": [
+            {
+              "name": "Financial Stability Board",
+              "url": "https://www.fsb.org/",
+              "date": "2025-09",
+              "type": "official"
+            },
+            {
+              "name": "FRED - TED Spread",
+              "url": "https://fred.stlouisfed.org/series/TEDRATE",
+              "date": "2025-09",
+              "type": "official"
+            },
+            {
+              "name": "한국은행 금융안정보고서",
+              "url": "https://www.bok.or.kr/portal/bbs/P0002353/list.do",
+              "date": "2025-09",
+              "type": "official"
+            }
+          ],
+          "reliability": {
+            "score": 7,
+            "basis": "금융안정 지표 모니터링, 위기 예측은 본질적으로 어려움",
+            "freshness": "quarterly",
+            "factOrOpinion": "estimate"
+          },
+          "related": [
+            "financials",
+            "debt_crisis",
+            "volatility",
+            "recession",
+            "black_swan"
+          ]
+        },
+        {
+          "id": "black_swan",
+          "name": "BLACK SWAN",
+          "name_kr": "블랙스완",
+          "summary_3d": "BLACK SWAN EVENT",
+          "description_kr": "블랙스완은 '아무도 예상하지 못한 큰 사건'이에요. 이 이름은 유럽 사람들이 '백조는 모두 하얗다'고 믿었다가 호주에서 검은 백조를 발견하고 충격받은 것에서 왔어요. 경제에서는 코로나19 팬데믹, 9/11 테러 같은 게 블랙스완이었어요. 예측이 불가능하고, 발생하면 엄청난 충격을 줘요.",
+          "hidden_meaning_kr": "블랙스완은 정의상 예측 불가능해요. 하지만 두 가지를 기억하세요. 첫째, '회색 코뿔소'라는 개념이 있어요. 모두가 알지만 무시하는 위험이에요(예: 중국 부동산 버블). 이건 예측 가능해요. 둘째, 블랙스완에 대비하는 건 '사건 자체'를 예측하는 게 아니라 '충격에 견딜 수 있는 체질'을 만드는 거예요. 워런 버핏이 '밀물이 빠지면 누가 벌거벗고 수영했는지 알 수 있다'고 말한 이유예요.",
+          "action_hint_kr": "블랙스완에 대비하는 방법: (1) 분산투자는 기본 중의 기본이에요. 주식, 채권, 현금, 금을 섞으세요, (2) 레버리지(빚 투자)를 자제하세요. 예상 못한 하락에 강제 청산당할 수 있어요, (3) 비상금은 항상 유지하세요, (4) 포트폴리오의 5~10%를 '꼬리 위험 헤지'에 쓸 수 있어요(풋옵션, 인버스 ETF 소량).",
+          "value": "정량화 불가 - 항상 가능성 존재",
+          "trend": "stable",
+          "time_horizon": "quarterly",
+          "sources": [
+            {
+              "name": "Nassim Nicholas Taleb - The Black Swan",
+              "url": "https://www.fooledbyrandomness.com/",
+              "date": "2025-09",
+              "type": "research"
+            },
+            {
+              "name": "World Economic Forum Global Risks Report",
+              "url": "https://www.weforum.org/publications/global-risks-report-2025/",
+              "date": "2025-09",
+              "type": "research"
+            },
+            {
+              "name": "BIS Quarterly Review",
+              "url": "https://www.bis.org/publ/qtrpdf/r_qt.htm",
+              "date": "2025-09",
+              "type": "research"
+            }
+          ],
+          "reliability": {
+            "score": 5,
+            "basis": "본질적으로 예측 불가, 연구기관의 위험 시나리오 분석",
+            "freshness": "quarterly",
+            "factOrOpinion": "opinion"
+          },
+          "related": [
+            "systemic",
+            "volatility",
+            "geopolitical",
+            "recession",
+            "debt_crisis"
+          ]
+        }
+      ]
+    }
+  ]
+}

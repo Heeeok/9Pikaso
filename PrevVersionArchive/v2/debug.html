@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: 'Menlo', 'Courier New', monospace;
+  font-size: 11px;
+  color: #00e5ff;
+  background: rgba(0,0,0,0.82);
+  overflow-y: auto;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.panel {
+  padding: 8px 10px 10px;
+}
+h2 {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #ff6e40;
+  border-bottom: 1px solid rgba(255,110,64,0.3);
+  padding-bottom: 3px;
+  margin: 8px 0 4px;
+}
+h2:first-child { margin-top: 0; }
+.row {
+  display: flex;
+  justify-content: space-between;
+  padding: 1px 0;
+  line-height: 1.5;
+}
+.lbl { color: #5c7a8a; }
+.val { color: #00e5ff; text-align: right; }
+.val.warn { color: #ffab40; }
+.cluster-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 0;
+}
+.dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.cluster-id { color: #80cbc4; flex: 1; }
+.cluster-offset { color: #5c7a8a; font-size: 10px; }
+.btn {
+  background: rgba(0,229,255,0.12);
+  border: 1px solid rgba(0,229,255,0.3);
+  color: #00e5ff;
+  font-family: inherit;
+  font-size: 10px;
+  padding: 2px 8px;
+  cursor: pointer;
+  border-radius: 3px;
+}
+.btn:hover { background: rgba(0,229,255,0.25); }
+.btn.danger {
+  border-color: rgba(255,82,82,0.4);
+  color: #ff5252;
+}
+.btn.danger:hover { background: rgba(255,82,82,0.15); }
+.sep { height: 1px; background: rgba(0,229,255,0.08); margin: 6px 0; }
+
+/* View mode buttons */
+.mode-bar {
+  display: flex;
+  gap: 4px;
+  margin-top: 2px;
+}
+.mode-btn {
+  background: rgba(0,229,255,0.08);
+  border: 1px solid rgba(0,229,255,0.2);
+  color: #5c7a8a;
+  font-family: inherit;
+  font-size: 10px;
+  padding: 2px 8px;
+  cursor: pointer;
+  border-radius: 3px;
+  flex: 1;
+  text-align: center;
+}
+.mode-btn:hover { background: rgba(0,229,255,0.18); color: #00e5ff; }
+.mode-btn.active {
+  background: rgba(0,229,255,0.22);
+  border-color: #00e5ff;
+  color: #00e5ff;
+  text-shadow: 0 0 6px rgba(0,229,255,0.5);
+}
+
+/* Toggle switch */
+.toggle-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2px 0;
+  line-height: 1.5;
+}
+.toggle {
+  width: 32px; height: 16px;
+  background: rgba(92,122,138,0.3);
+  border: 1px solid rgba(92,122,138,0.5);
+  border-radius: 8px;
+  cursor: pointer;
+  position: relative;
+  transition: background 0.2s, border-color 0.2s;
+}
+.toggle.on {
+  background: rgba(0,229,255,0.25);
+  border-color: rgba(0,229,255,0.6);
+}
+.toggle-knob {
+  width: 10px; height: 10px;
+  background: #5c7a8a;
+  border-radius: 50%;
+  position: absolute;
+  top: 2px; left: 2px;
+  transition: left 0.2s, background 0.2s;
+}
+.toggle.on .toggle-knob {
+  left: 18px;
+  background: #00e5ff;
+}
+
+/* Zoom bar */
+.zoom-bar {
+  height: 3px;
+  background: rgba(0,229,255,0.1);
+  border-radius: 2px;
+  margin: 3px 0 1px;
+  overflow: hidden;
+}
+.zoom-fill {
+  height: 100%;
+  background: #00e5ff;
+  border-radius: 2px;
+  transition: width 0.15s;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(0,229,255,0.2); border-radius: 2px; }
+</style>
+</head>
+<body>
+<div class="panel">
+
+<h2>CAMERA</h2>
+<div class="row"><span class="lbl">yaw</span><span class="val" id="camYaw">0.00</span></div>
+<div class="row"><span class="lbl">pitch</span><span class="val" id="camPitch">0.00</span></div>
+<div class="row"><span class="lbl">dist</span><span class="val" id="camDist">0.00</span></div>
+<div class="row"><span class="lbl">zoom</span><span class="val" id="zoomPct">100%</span></div>
+<div class="zoom-bar"><div class="zoom-fill" id="zoomBar" style="width:50%"></div></div>
+
+<h2>VIEW</h2>
+<div class="mode-bar">
+  <button class="mode-btn active" id="modeTop" onclick="setMode(0)">TOP</button>
+  <button class="mode-btn" id="modeSide" onclick="setMode(1)">SIDE</button>
+  <button class="mode-btn" id="modePerp" onclick="setMode(2)">PERP</button>
+</div>
+<div class="toggle-row" style="margin-top:4px">
+  <span class="lbl">HUD 표시</span>
+  <div class="toggle on" id="hudToggle" onclick="toggleHUD()">
+    <div class="toggle-knob"></div>
+  </div>
+</div>
+<div class="toggle-row">
+  <span class="lbl">인트로 웨이브 스킵</span>
+  <div class="toggle" id="skipWaveToggle" onclick="toggleSkipWave()">
+    <div class="toggle-knob"></div>
+  </div>
+</div>
+<div class="row"><span class="lbl">focusIdx</span><span class="val" id="focusIdx">-1</span></div>
+<div class="row"><span class="lbl">flyActive</span><span class="val" id="flyActive">NO</span></div>
+
+<h2>SCENE</h2>
+<div class="row"><span class="lbl">clusters</span><span class="val" id="clusterCount">0</span></div>
+<div class="row"><span class="lbl">nodes</span><span class="val" id="nodeCount">0</span></div>
+<div class="row"><span class="lbl">FPS</span><span class="val" id="fps">0</span></div>
+<div class="row"><span class="lbl">frame</span><span class="val" id="frameNo">0</span></div>
+
+<h2>CLUSTERS</h2>
+<div id="clusterList"></div>
+
+</div>
+
+<script>
+const viewModes = ['TOP','SIDE','PERP'];
+const modeBtns = ['modeTop','modeSide','modePerp'];
+const ids = {
+  camYaw:'camYaw', camPitch:'camPitch', camDist:'camDist',
+  zoomPct:'zoomPct', focusIdx:'focusIdx', flyActive:'flyActive',
+  clusterCount:'clusterCount', nodeCount:'nodeCount', fps:'fps', frameNo:'frameNo'
+};
+const el = {};
+for (const k in ids) el[k] = document.getElementById(ids[k]);
+
+let hudOn = true;
+let skipWaveOn = false;
+const maxDist = 55.0; // reference max distance for zoom bar
+
+function updateDebug(d) {
+  el.camYaw.textContent = d.yaw.toFixed(3);
+  el.camPitch.textContent = d.pitch.toFixed(3);
+  el.camDist.textContent = d.dist.toFixed(2);
+
+  // Zoom percentage: closer = higher zoom. dist=1 → 100x, dist=maxDist → 1x
+  const zoomX = Math.max(0.1, maxDist / Math.max(d.dist, 0.1));
+  el.zoomPct.textContent = zoomX.toFixed(1) + 'x';
+  // Zoom bar: 0% when far, 100% when close
+  const pct = Math.min(100, Math.max(0, (1.0 - d.dist / maxDist) * 100));
+  document.getElementById('zoomBar').style.width = pct + '%';
+
+  // View mode buttons highlight
+  for (let i = 0; i < 3; i++) {
+    const btn = document.getElementById(modeBtns[i]);
+    if (i === d.viewMode) btn.classList.add('active');
+    else btn.classList.remove('active');
+  }
+
+  // HUD toggle state sync
+  if (d.showHUD !== undefined) {
+    hudOn = d.showHUD;
+    const tog = document.getElementById('hudToggle');
+    if (hudOn) tog.classList.add('on');
+    else tog.classList.remove('on');
+  }
+
+  // Skip intro wave state sync
+  if (d.skipIntroWave !== undefined) {
+    skipWaveOn = d.skipIntroWave;
+    const stog = document.getElementById('skipWaveToggle');
+    if (skipWaveOn) stog.classList.add('on');
+    else stog.classList.remove('on');
+  }
+
+  el.focusIdx.textContent = d.focusIdx;
+  el.flyActive.textContent = d.flyActive ? 'YES' : 'NO';
+  el.clusterCount.textContent = d.clusterCount;
+  el.nodeCount.textContent = d.nodeCount;
+  el.fps.textContent = d.fps;
+  el.frameNo.textContent = d.frame;
+
+  // Update cluster list
+  const list = document.getElementById('clusterList');
+  if (d.clusters && d.clusters.length > 0) {
+    let html = '';
+    for (let i = 0; i < d.clusters.length; i++) {
+      const c = d.clusters[i];
+      const rgb = `rgb(${Math.round(c.r*255)},${Math.round(c.g*255)},${Math.round(c.b*255)})`;
+      html += '<div class="cluster-row">';
+      html += '<div class="dot" style="background:' + rgb + '"></div>';
+      html += '<span class="cluster-id">' + c.id + '</span>';
+      html += '<span class="cluster-offset">(' + c.ox.toFixed(1) + ',' + c.oz.toFixed(1) + ')</span>';
+      html += '<button class="btn" onclick="doReload(' + i + ')">R</button>';
+      html += '</div>';
+    }
+    list.innerHTML = html;
+  }
+}
+
+function setMode(m) {
+  window.webkit.messageHandlers.debugAction.postMessage(
+    JSON.stringify({action:'setViewMode', mode:m})
+  );
+}
+
+function toggleHUD() {
+  hudOn = !hudOn;
+  const tog = document.getElementById('hudToggle');
+  if (hudOn) tog.classList.add('on');
+  else tog.classList.remove('on');
+  window.webkit.messageHandlers.debugAction.postMessage(
+    JSON.stringify({action:'toggleHUD', show:hudOn})
+  );
+}
+
+function toggleSkipWave() {
+  skipWaveOn = !skipWaveOn;
+  const tog = document.getElementById('skipWaveToggle');
+  if (skipWaveOn) tog.classList.add('on');
+  else tog.classList.remove('on');
+  window.webkit.messageHandlers.debugAction.postMessage(
+    JSON.stringify({action:'skipIntroWave', skip:skipWaveOn})
+  );
+}
+
+function doReload(ci) {
+  window.webkit.messageHandlers.debugAction.postMessage(
+    JSON.stringify({action:'triggerReload', ci:ci})
+  );
+}
+</script>
+</body>
+</html>

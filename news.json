@@ -1,0 +1,441 @@
+{
+  "version": 1,
+  "title": "NEWS MAP",
+  "title_kr": "뉴스 지도",
+  "lastUpdated": "2026-02-27T08:16:24+09:00",
+  "center": {
+    "id": "news_center",
+    "name": "NEWS",
+    "name_kr": "뉴스",
+    "summary_3d": "KOREAN NEWS"
+  },
+  "categories": [
+    {
+      "id": "politics",
+      "name": "POLITICS",
+      "name_kr": "정치",
+      "summary_3d": "POLITICAL NEWS",
+      "color": [
+        0.65,
+        0.2,
+        0.85
+      ],
+      "branches": [
+        {
+          "id": "news_politics_000",
+          "name": "POLITICS 1",
+          "name_kr": "김정은 “한국, 완전 붕괴 가능… 美와 좋게 못지낼 이유 없어” - 조선일보",
+          "summary_3d": "NEWS",
+          "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNZU9iSjljcVFoLWJvakxvbGlfc2VYTnJqWEFiZFRmUDRScmw5V1REWmc3OGcwcEVTUXpGOUtUSXpUVHZFWXlaalg5emlDQXlpb185S3lpR3dYM2Y4MlhGRjRqalFlUW95QVRQb0d1N1ZrdFVSTzMxaDJpaGczOU9iU0FKOUhwRFhmT3fSAZ4BQVVfeXFMTzgwVWgyZ1o1a1lTR3hSRl9PWHFRbW1feEpNZS1hRnk1MXhTaGJwRkVxaTJRNlBGbzhxOTNFNFdVR0tPbWI3Q2RqY1FJdHRwak52M1lXak80bG96RDJEVzIwUk1Pc0REd2ZFVkY2NDRuX3F6cUF0UFhfejNRZTE5U1JWUGRHZ05URWRfNnBDRS01dHVsenZNUm5MX0NUU0E?oc=5",
+          "source": "조선일보",
+          "pubDate": "Thu, 26 Feb 2026 15:55:00 GMT",
+          "value": "조선일보",
+          "trend": "stable",
+          "score": 3,
+          "sources": [],
+          "matched_keywords": [
+            "붕괴"
+          ]
+        },
+        {
+          "id": "news_politics_001",
+          "name": "POLITICS 2",
+          "name_kr": "이 대통령의 경고 “불법 계곡시설 은폐 공직자들, 재보고 기회 놓치면···수사·처벌” - 경향신문",
+          "summary_3d": "NEWS",
+          "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5tamh2Ujd4RlVJVHNFczRjbWdiVE05cEVzVEtnU0xsX2VfR3ZYR3NVZm55UnRMNUFvM0RFRVNtX19rbGdRb0FQR080MDlHLTVVSW9GNDEwb1VFQdIBX0FVX3lxTFBZSTJEUGIzODR1MVE4bFlDMGREZWdmLVZ4U2NPQ1EtVFh2ZU12YXg5Rkd0ZHBfNUhQV2k4bVFwS1NXUU1sb2FSMVZYN2JkWmdQT3dYdDRsZHBjbWpIemcw?oc=5",
+          "source": "경향신문",
+          "pubDate": "Thu, 26 Feb 2026 02:07:00 GMT",
+          "value": "경향신문",
+          "trend": "stable",
+          "score": 2,
+          "sources": [],
+          "matched_keywords": [
+            "수사"
+          ]
+        },
+        {
+          "id": "news_politics_002",
+          "name": "'      10' ,    - MBC",
+          "name_kr": "'판·검사 법 왜곡 시 최대 징역 10년' 법안, 국회 본회의 통과 - MBC 뉴스",
+          "summary_3d": "'      10' ,    - MBC",
+          "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBsNGUyM0ZFdi1sWFFwam9xTTI2OUNQVFcwNVNkX01iSXRVZDdodkdsY2tTaFNmMFhUUDZyaS1xcUdYYnhDMDl3aHNkUjE0eFZ4UDhYVVNibVFWdzd5QWNLZ1U2cEhOcWZJVkY1c2lMMTlOZXJPOVZmatIBeEFVX3lxTE5MNkhIcVlNMFVuV1hDMG8yREJScUhEX0FvbzVkaWw2UGh6SS1RcmxjcUQxSE5HMy1UTnRrNkdtSVBCS2lWY3UteHpvTnAxZHlheV9sWFIwT1JBWkNzVGQwWXhUOXRUNG9LYUJZNURnaWlkSVFFVEx3dg?oc=5",
+          "source": "MBC 뉴스",
+          "pubDate": "Thu, 26 Feb 2026 08:24:40 GMT",
+          "value": "MBC 뉴스",
+          "trend": "stable",
+          "score": 1,
+          "sources": [],
+          "matched_keywords": []
+        },
+        {
+          "id": "news_politics_003",
+          "name": "[]   \" ,   \"",
+          "name_kr": "[속보] 이 대통령 \"대북 모욕행위, 국익·안보 도움됐나 되새겨야\" - 연합뉴스TV",
+          "summary_3d": "[]   \" ,   \"",
+          "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5ndkx5WkxZY0llN1p1ZDVRQ0dGT25OSjF3clFnRWYxVm9uT0FPSHlfRjdEd3FPQlZjOFA0TVNVcXVWSnFkMklORmppaEpUWmY5TUFuTnBwM2tGRzl1ei1YVUloNm4teTg?oc=5",
+          "source": "연합뉴스TV",
+          "pubDate": "Thu, 26 Feb 2026 05:17:38 GMT",
+          "value": "연합뉴스TV",
+          "trend": "stable",
+          "score": 1,
+          "sources": [],
+          "matched_keywords": []
+        },
+        {
+          "id": "news_politics_004",
+          "name": "13  ,",
+          "name_kr": "“금고는 없었다”…‘불법 정치자금 등 13개 의혹’ 김병기, 경찰 첫 출석 - 매일경제",
+          "summary_3d": "13  ,",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBIYnREazNIVnhBclZiZXdSQm1NMnVvM2FhZjV5YXBDSy1XRHZ4WHZrU3hOMURLRTV4dFVLeDViNDAxekdvZFRHNUZMTlFXNEdwYy1vWkdn?oc=5",
+          "source": "매일경제",
+          "pubDate": "Thu, 26 Feb 2026 00:40:28 GMT",
+          "value": "매일경제",
+          "trend": "stable",
+          "score": 1,
+          "sources": [],
+          "matched_keywords": []
+        }
+      ]
+    },
+    {
+      "id": "economy_news",
+      "name": "BIZ",
+      "name_kr": "경제",
+      "summary_3d": "BUSINESS NEWS",
+      "color": [
+        0.85,
+        0.25,
+        0.6
+      ],
+      "branches": [
+        {
+          "id": "news_economy_news_008",
+          "name": "3%  6,300 ... 6",
+          "name_kr": "코스피 3% 급등 6,300 돌파...한은 6번째 금리 동결 - YTN",
+          "summary_3d": "3%  6,300 ... 6",
+          "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE0yQlRTVkM5Zklac29qVHpSdWp6ekxTYUVieGQ2WThWbWc2aDI2eHVCenBsaC1EWDctV1BmWmtPd2NLZXJ6aWp1ajlDdlh3VHJqbzBNR1J5TTIxczhNWEHSAYMBQVVfeXFMT3JCNy1iYTR4Q1BOYXFzR1JxdVdlZjZCMDg1Q1dUb2FxT2xmUGkwanZfSVVoV2E3MDhqeXEtQVhjM1JKNkp0Vk1ESHJzWmdlWGsyMDVjTjJaQXdBUmNTRGh3WEVRa0FOZFdQV2sxOXhRMGxzTlRydHdDNDczbDQ3OTVpSW8?oc=5",
+          "source": "YTN",
+          "pubDate": "Thu, 26 Feb 2026 07:35:00 GMT",
+          "value": "YTN",
+          "trend": "stable",
+          "score": 3,
+          "sources": [],
+          "matched_keywords": [
+            "급등"
+          ]
+        },
+        {
+          "id": "news_economy_news_000",
+          "name": "[2]  4  97%",
+          "name_kr": "[2보] 쿠팡 4분기 영업이익 97% 줄어…당기순손실로 적자전환 - 연합뉴스",
+          "summary_3d": "[2]  4  97%",
+          "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBudzRpak43QUttVEFKcHpmbTU3bFEteGNMaEZaLXF0OU1aLW9hUm4tamN3al9yazFRQXp6SERyMmVkRm1kUWhOaFozNEdsYmRHQmxtUXVma0F3X0nSAWBBVV95cUxQbW1iemZfQmVnbUJFSXRTN1U1OElrR20zc19paFNkR0ZhcEUtX0stY0FRVGkzSi0yU0g5bUpfYnpHZDJTWkswU0NYYjE5QjNsQWNZT2stWm5ES3ZCcjBGbGc?oc=5",
+          "source": "연합뉴스",
+          "pubDate": "Thu, 26 Feb 2026 21:25:11 GMT",
+          "value": "연합뉴스",
+          "trend": "stable",
+          "score": 1,
+          "sources": [],
+          "matched_keywords": []
+        },
+        {
+          "id": "news_economy_news_001",
+          "name": ",   AI   ''184",
+          "name_kr": "엔비디아, 실적 성장보다 AI 투자 지속 '우려'…184달러서 마감 - 마켓인",
+          "summary_3d": ",   AI   ''184",
+          "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFAzVHBwU2YzZk9yVHRIUmtlWEk3MFhRUW0xQWRoQUFYSVU5ZDhXREt4dUNiTW42YmhXY0cxczFNTE9mN0Z1NDdLWUYyODBoSC1YLXFMUzU0eVRXQTg3Q1UyRGRTWHJxTTVSRGNJcFhlYTBIanM?oc=5",
+          "source": "마켓인",
+          "pubDate": "Thu, 26 Feb 2026 21:18:07 GMT",
+          "value": "마켓인",
+          "trend": "stable",
+          "score": 1,
+          "sources": [],
+          "matched_keywords": []
+        },
+        {
+          "id": "news_economy_news_002",
+          "name": "\" 1    \"",
+          "name_kr": "李대통령 \"투기용 1주택자도 매각 유리하도록 정책수단 총동원\" - 연합인포맥스",
+          "summary_3d": "\" 1    \"",
+          "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBKaWI1ZlZVX2JUZ1lyVG8zUE5YZGg0Z1RYS0NJUG1BYm1PczJSU1JmWnhkN2dWaEVrR1JZaWRsT21Fa2N5em5yZDgyUlZDNERUYXdiUkNVNG9LdXlDUUY0eHVTVjZBT0VFZkoyMXJIZGE?oc=5",
+          "source": "연합인포맥스",
+          "pubDate": "Thu, 26 Feb 2026 20:48:57 GMT",
+          "value": "연합인포맥스",
+          "trend": "stable",
+          "score": 1,
+          "sources": [],
+          "matched_keywords": []
+        },
+        {
+          "id": "news_economy_news_003",
+          "name": "[] [  2026]        - SAMSUNG..",
+          "name_kr": "[인터뷰] [갤럭시 언팩 2026] 영화감독 매기 강 “기술에 따뜻한 온기를 담아내다” - Samsung Global Newsroom",
+          "summary_3d": "[] [  2026]        - S..",
+          "link": "https://news.google.com/rss/articles/CBMitgJBVV95cUxOTHVQMTRlR0VjeUh2bWVrb2FNdlJpTm9SaGlLZVRvX1NIZDdLY3ZTaXY2bjFJbmZmV3E3Sm5QQ01uUDVpMkhHTzJ0b21wdUV3eUk3emVPaUtyTjFxbUJ5ZGRWN184LWxLY3M1ZkxPNlZjdy1tMGR6VmVVbFFvV1J5ZVp6RlJockJqVVU3Z3VfeVBHMDZ6c3lveU1ieEJoTGxEOUJXOEU0Tmhnb0V1OXJ5OTVyNEwwN2o1bV9RNTR5TTdjT0k5SWM5QVp2aGdZSmNudW9fb3BKZkw5X1BOQWx5NnZ1Z05OeDJpLWdMbXNBbmpSRlkyQzdZSjRiN0p5U1huMVM2cTRNclF0N0lEUjktMXBwRHpYU3Q1anM1RFdaWmw4b3RGelVVWUhZQ0dYazJUdjJNOU9R?oc=5",
+          "source": "Samsung Global Newsroom",
+          "pubDate": "Thu, 26 Feb 2026 18:00:00 GMT",
+          "value": "Samsung Global Newsroom",
+          "trend": "stable",
+          "score": 1,
+          "sources": [],
+          "matched_keywords": []
+        }
+      ]
+    },
+    {
+      "id": "tech",
+      "name": "TECH",
+      "name_kr": "IT/과학",
+      "summary_3d": "TECH & SCIENCE",
+      "color": [
+        0.2,
+        0.8,
+        0.85
+      ],
+      "branches": [
+        {
+          "id": "news_tech_000",
+          "name": "TECH 1",
+          "name_kr": "북한 김책공대 제39차 과학기술축전 개막 - NK경제",
+          "summary_3d": "NEWS",
+          "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1fa3V5RXpLRGEzNjJFS3ZpczBVcEpnR09nQXpkLWY5UG1jWWUwbEhaREtMM1dWTU5MRk96SFBnd1RBV2syUFpIaGp3TnJRRUZVR1FrS3JmLWdYa1FzN0gwZFNFS24wWHVZT2hv0gFuQVVfeXFMTnRYV1pFZ3FvRWFKSk9WVHI3MlZ5aFVKTG9OUjRaSTZkdkhZOGl2QmZEUDVCSG5nRWVrcTdaNzFtZUtOek5kVzZZSnNwYkRHdnExanNUT2dpVzVWelRWalVuQzFGS1BrMGR2NTRSR0E?oc=5",
+          "source": "NK경제",
+          "pubDate": "Wed, 25 Feb 2026 00:46:14 GMT",
+          "value": "NK경제",
+          "trend": "stable",
+          "score": 1,
+          "sources": [],
+          "matched_keywords": []
+        },
+        {
+          "id": "news_tech_001",
+          "name": "AI      50%",
+          "name_kr": "AI 데이터 살수록 세금 돌려받는다…중기 최대 50% 공제 - 뉴스웍스",
+          "summary_3d": "AI      50%",
+          "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBoRG45VUJQRHdzM2J5NXF2VVhoc1ZkSW9YSHktUnlwTktwT0YzSUR1Y0JCczBSTmtDT0xob0c4cTY3V3hxam5mS2VGREx2TlhoSmd0bUhmdExwOVRiVDJPY0JJZEZyWTNNQzVKdUhNd9IBc0FVX3lxTE5LcjdYTkwtQVp4WTZhaHNRdTZPZTVvbEhjRldxLUxtNlp3anhIVUZ0X0thckhFYnJNZTFJWW9mcFRDcHZSTnprUF9va1ZMTkFWaFVKS0c4NWtVYkI4b3hmTDliM2hNblZJM2VDcXFaMk5SX0E?oc=5",
+          "source": "뉴스웍스",
+          "pubDate": "Tue, 24 Feb 2026 04:14:35 GMT",
+          "value": "뉴스웍스",
+          "trend": "stable",
+          "score": 1,
+          "sources": [],
+          "matched_keywords": []
+        },
+        {
+          "id": "news_tech_002",
+          "name": ", S26",
+          "name_kr": "“애플이 삼성 혁신 기술 따라 해야 한다”…외신들, 갤S26 ‘프라이버시 디스플레이’ 극찬 - 헤럴드경제",
+          "summary_3d": ", S26",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1ockdtZnZDQmJGQ1JScTN3QTNLRHBtRkptWmJwcEo2VzIzLWFqdWctYXI0dXZSbWEtSHJRNkdBZDJOMVBsaG9jRXpxRWZRdUFDZmEwNjhR?oc=5",
+          "source": "헤럴드경제",
+          "pubDate": "Thu, 26 Feb 2026 00:20:06 GMT",
+          "value": "헤럴드경제",
+          "trend": "stable",
+          "score": 1,
+          "sources": [],
+          "matched_keywords": []
+        },
+        {
+          "id": "news_tech_003",
+          "name": "[IT]",
+          "name_kr": "[IT과학칼럼] 과학기술 심장에서 딥테크 글로벌 허브로 - v.daum.net",
+          "summary_3d": "[IT]",
+          "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFAwc1UyUDQ5cUhROHl6NHBiUVhpNnY0NFZjbmpHWjNiS1BKQnVOVDBWRHd3ZnVHdGh6UUNpMVhnSXo3NDl1dUctRW9jdHpPYVE?oc=5",
+          "source": "v.daum.net",
+          "pubDate": "Mon, 08 Dec 2025 08:00:00 GMT",
+          "value": "v.daum.net",
+          "trend": "stable",
+          "score": 1,
+          "sources": [],
+          "matched_keywords": []
+        },
+        {
+          "id": "news_tech_004",
+          "name": "IT, 12  '2025 '",
+          "name_kr": "한국IT서비스학회, 12일 과학기술회관서 '2025 추계학술대회' 개최 - 전자신문",
+          "summary_3d": "IT, 12  '2025 '",
+          "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9SRldHZ3JjZHJZbGNpeWJidmdrX0ozZDEwVGo5Sy1vd211OVRGTERGSXVRSlZVUTg5bDFwNklnY1B0cHdkTXJScW9fclBoQQ?oc=5",
+          "source": "전자신문",
+          "pubDate": "Wed, 05 Nov 2025 08:00:00 GMT",
+          "value": "전자신문",
+          "trend": "stable",
+          "score": 1,
+          "sources": [],
+          "matched_keywords": []
+        }
+      ]
+    },
+    {
+      "id": "society",
+      "name": "SOCIETY",
+      "name_kr": "사회",
+      "summary_3d": "SOCIAL NEWS",
+      "color": [
+        0.55,
+        0.35,
+        0.8
+      ],
+      "branches": [
+        {
+          "id": "news_society_000",
+          "name": ",    10",
+          "name_kr": "수원지법,대기업 폭파 협박 벌인 10대 구속 - 기호일보",
+          "summary_3d": ",    10",
+          "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1oWFZuakJMZlY4dmxobTdyOWEzTXp2d294djBrQ2NOUGE1ZWxCUTA1SWtHeWVWMGF4NHM4cXdwSFFkYmtmc0V1Q0dMbjdlcUZqQnhDb29MMUQxbmFzbDk2S1VQTmRtOUNMTURiTzB5WQ?oc=5",
+          "source": "기호일보",
+          "pubDate": "Thu, 26 Feb 2026 10:10:00 GMT",
+          "value": "기호일보",
+          "trend": "stable",
+          "score": 2,
+          "sources": [],
+          "matched_keywords": [
+            "구속"
+          ]
+        },
+        {
+          "id": "news_society_001",
+          "name": "SOCIETY 2",
+          "name_kr": "사라봉오거리 횡단보도 ‘싱크홀’ 발생…안전조치 - 제민일보",
+          "summary_3d": "NEWS",
+          "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1SYnFwYkpCMXNLSHRKLUwyRHdpN0hOYm1HYjNFVnMyWktRRXVwWGd3bDktZzhjZ2tXZDBfYldieG1ZV1R1aVJDQ0RpaTZ3dDk5cTZZdnYtalYyczlDVV9kNV95c2xRQQ?oc=5",
+          "source": "제민일보",
+          "pubDate": "Thu, 26 Feb 2026 10:45:47 GMT",
+          "value": "제민일보",
+          "trend": "stable",
+          "score": 1,
+          "sources": [],
+          "matched_keywords": []
+        },
+        {
+          "id": "news_society_002",
+          "name": "CCTV",
+          "name_kr": "“CCTV 있어도 턴다” 겁 없는 무인점포 범죄 어쩌나 - 충청투데이",
+          "summary_3d": "CCTV",
+          "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE13bVF5SW5GY3IxQUh1RHBEX2hRMEFiLXJiX1YzS2ZSU0VWSjhxMGZ0Nl9YUFB6eXpJSkhJSjJINWlkalhnNnNDWWwyblpEczhoRTB3WmVfNUp5aWxncS1TQnU0X3FqemZGTHJiQmxB?oc=5",
+          "source": "충청투데이",
+          "pubDate": "Thu, 26 Feb 2026 07:58:00 GMT",
+          "value": "충청투데이",
+          "trend": "stable",
+          "score": 1,
+          "sources": [],
+          "matched_keywords": []
+        },
+        {
+          "id": "news_society_003",
+          "name": "SOCIETY 4",
+          "name_kr": "청주서 도로 주행 중이던 승용차 불…차량 전소 - 충청일보",
+          "summary_3d": "NEWS",
+          "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE10bmIzZkFPblR0emdSQUYxOHl0LWpaS3dieXo1SXdaSGl5M1I1T0R5WWFQeHBKU2xvSnJiUWtlWTB1WHQyOHNIUmJIUlZ3a0w1eGtpMlhCaDdMc3NjZE42T2lKX3F2Wkh5MnE4dFNhajU?oc=5",
+          "source": "충청일보",
+          "pubDate": "Thu, 26 Feb 2026 08:34:45 GMT",
+          "value": "충청일보",
+          "trend": "stable",
+          "score": 1,
+          "sources": [],
+          "matched_keywords": []
+        },
+        {
+          "id": "news_society_004",
+          "name": "SOCIETY 5",
+          "name_kr": "진천군 “공무원 사칭 전화금융사기 주의하세요” - 중부매일",
+          "summary_3d": "NEWS",
+          "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE51RF94Wl9MbFUzQW1PMm4zNlI5UWFyX2hhTGg5ZktKc3pRWDQxRzR4MXJ2d1lpZVVoMFpHVjhTVERLTXdmaUdfN01OU29LVGlDODYtTHRXZEhWcXpFdl9xOVlzdWFKV1F0UHfSAW5BVV95cUxQQ2lLU2o5S1VEd2V5V2FDbzFTLUJTcG8tSzYteTJveGlsdUQ5UmtKWWdVRHg4X3FPZlBDUnVUd2E2SVY3SjJ5aTdRQVJFVjJJa2RUVzJENlFVQWlYY1FrbjB4ZHBodXVKb3Bjczg0Zw?oc=5",
+          "source": "중부매일",
+          "pubDate": "Thu, 26 Feb 2026 02:12:08 GMT",
+          "value": "중부매일",
+          "trend": "stable",
+          "score": 1,
+          "sources": [],
+          "matched_keywords": []
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "name": "WORLD",
+      "name_kr": "세계",
+      "summary_3d": "INTERNATIONAL",
+      "color": [
+        0.75,
+        0.15,
+        0.7
+      ],
+      "branches": [
+        {
+          "id": "news_world_003",
+          "name": "WORLD 4",
+          "name_kr": "원숭이 무릎 꿇려 ‘총살’ 공연…中관광지 동물학대 논란 - 조선일보",
+          "summary_3d": "NEWS",
+          "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNYURhV3h0cWlqNHZacXFWdkZiaUl2UXh0RGh2N1NocXFrVHBqUGV0WGlSd3ZyUlN5M3pXVnVwNG1yUms2aDN3dkFiZl94c1pfYm5pWlZwalQzc2VRbklVMGxYSmZfZHU0cWdVbVRTTXlqbWNiNmVVYnBTT2Jaa2ZlZG5pVkx5bmc2cEN1dkhTeDFQR21hMHJuSDdmU3V2QdIBsgFBVV95cUxNeWRXd2h3em1sRkNKSm1TNUFLSWRBa1VSZDZmR3RZMDZzTW5TMVExYXUxVDZiQUtJQjRpM3RId1RLUnZVbVdBYkZVc3J6ZGJyQnpDSlBWNEtEZi1sWEFHTDhfT3ZPWDYxMnBxOWxRRkR2aXZBQ2tSQng0WlVxNGZ6Rk9uck5yYUpRaTlUVVdkTFBfZzlrR3JzX2pNbVA1LVJWaGNybGRfWmVZTUdHaXdKRWdn?oc=5",
+          "source": "조선일보",
+          "pubDate": "Thu, 26 Feb 2026 08:38:00 GMT",
+          "value": "조선일보",
+          "trend": "stable",
+          "score": 2,
+          "sources": [],
+          "matched_keywords": [
+            "논란"
+          ]
+        },
+        {
+          "id": "news_world_009",
+          "name": "\",      \"   - MBC",
+          "name_kr": "\"다카이치, 총선 당선자들에 수십만 원 선물 배포\"‥정치자금 논란 파문 - MBC 뉴스",
+          "summary_3d": "\",      \"   - MBC",
+          "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9nRFNtN2h1eDQ2amZIeExQOUFfZE1Tcl80S0hnT3ZSNS0tX3FpOF9DVHFCTHdwNkRxTW9hZTExOElaVnlQN25vSDFvYzNiTHFFZG93WHBEQnQ2YVphQ2QyLXRJbmZoZmxjOUswUGdVblJpbk0w0gF0QVVfeXFMT1BsZHBEc2lCU20zVlY3dU9GQ0VWQVVkT0NZdExqNmxobHgtTDRVUktXcG9qakJ6X3M2dm80enJQbHdFd2NTNzgwUDg2N1JUMEFsRnd0ZHFLOHJBYU5jc1RZQWxqTGd1X29XcUQ3T2hiVG83UkY?oc=5",
+          "source": "MBC 뉴스",
+          "pubDate": "Wed, 25 Feb 2026 01:27:31 GMT",
+          "value": "MBC 뉴스",
+          "trend": "stable",
+          "score": 2,
+          "sources": [],
+          "matched_keywords": [
+            "논란"
+          ]
+        },
+        {
+          "id": "news_world_000",
+          "name": "WORLD 1",
+          "name_kr": "백악관 “트럼프, 김정은과 전제조건 없이 대화 열려” - 한겨레",
+          "summary_3d": "NEWS",
+          "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1Bdm45RHRDZTh3RHBVUC00N0FZNnZTdzA4alE3RGdXMkhnbEUzck13VnIzWEdPRXZCSlgwS2p1X21YTHhPQ0VfY3J6V0FCTkZQdUdhdWIyeFJNb0ZyQWg1ZG1CVmxvcVdKYUpNbVIwbw?oc=5",
+          "source": "한겨레",
+          "pubDate": "Thu, 26 Feb 2026 20:04:00 GMT",
+          "value": "한겨레",
+          "trend": "stable",
+          "score": 1,
+          "sources": [],
+          "matched_keywords": []
+        },
+        {
+          "id": "news_world_001",
+          "name": "3     \" \"",
+          "name_kr": "미·이란 3차 핵협상 종료…중재 나선 오만 \"상당한 진전\" - 노컷뉴스",
+          "summary_3d": "3     \" \"",
+          "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1jdHFBSWZyTThsZFFJd1BUWGVLdjc1NGZrU3hQQi1NR3pYWlY3ekNCLW5SWXRPUjhEWENObEw3VU9VNVdUT192RlU4RUk3dnB5ZXc?oc=5",
+          "source": "노컷뉴스",
+          "pubDate": "Thu, 26 Feb 2026 21:40:00 GMT",
+          "value": "노컷뉴스",
+          "trend": "stable",
+          "score": 1,
+          "sources": [],
+          "matched_keywords": []
+        },
+        {
+          "id": "news_world_002",
+          "name": "WORLD 3",
+          "name_kr": "‘친크렘린’ 러 군사 블로거들, 길어진 우크라전에 싸늘해졌다…“목표가 뭐냐” - 한겨레",
+          "summary_3d": "NEWS",
+          "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE43dlVGSHNhQTg0TDJXYTgtWVg5SF95SHlSM0JfN2U0Vl9pZDMxcGFwMnBndVl5eDRmemlLMWtyVVBrN0lhdjhjT01jcm9iWTN0OHVvTGx2aHQ2Y0hIRkZDYklXZXJ0NTRsRzE3V1ln?oc=5",
+          "source": "한겨레",
+          "pubDate": "Thu, 26 Feb 2026 14:11:00 GMT",
+          "value": "한겨레",
+          "trend": "stable",
+          "score": 1,
+          "sources": [],
+          "matched_keywords": []
+        }
+      ]
+    }
+  ]
+}

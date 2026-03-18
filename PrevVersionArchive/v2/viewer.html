@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECONOMY MAP - Detail Viewer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+  :root{
+    --bg:#0a0a0f;
+    --bg-card:rgba(15,25,40,0.85);
+    --accent:#00e5ff;
+    --accent-dim:rgba(0,229,255,0.15);
+    --accent-glow:rgba(0,229,255,0.3);
+    --text:#c8dce8;
+    --text-dim:#6b8499;
+    --trend-up:#00e676;
+    --trend-down:#ff1744;
+    --trend-stable:#ffd740;
+    --badge-official:#00e5ff;
+    --badge-research:#b388ff;
+    --badge-news:#ff9100;
+    --border:rgba(0,229,255,0.15);
+    --font-mono:'SF Mono','Menlo','Fira Code',monospace;
+    --font-kr:'Noto Sans KR',system-ui,-apple-system,sans-serif;
+  }
+
+  html{font-size:15px}
+
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font-kr);
+    min-height:100vh;
+    overflow-x:hidden;
+    line-height:1.7;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar{width:6px}
+  ::-webkit-scrollbar-track{background:transparent}
+  ::-webkit-scrollbar-thumb{background:var(--accent-dim);border-radius:3px}
+  ::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+
+  /* ─── Empty State ─── */
+  #empty-state{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    min-height:100vh;
+    text-align:center;
+    padding:2rem;
+  }
+
+  #empty-state .icon{
+    width:80px;height:80px;
+    margin-bottom:2rem;
+    opacity:0.5;
+  }
+
+  #empty-state .icon svg{
+    width:100%;height:100%;
+  }
+
+  #empty-state .message{
+    font-size:1.2rem;
+    color:var(--text-dim);
+    animation:pulseGlow 3s ease-in-out infinite;
+    text-shadow:0 0 12px var(--accent-glow);
+  }
+
+  @keyframes pulseGlow{
+    0%,100%{text-shadow:0 0 12px rgba(0,229,255,0.15);color:var(--text-dim)}
+    50%{text-shadow:0 0 24px rgba(0,229,255,0.5),0 0 48px rgba(0,229,255,0.15);color:var(--accent)}
+  }
+
+  #empty-state .sub{
+    margin-top:0.75rem;
+    font-size:0.85rem;
+    color:var(--text-dim);
+    opacity:0.5;
+    font-family:var(--font-mono);
+    letter-spacing:0.05em;
+  }
+
+  /* ─── Detail View ─── */
+  #detail-view{
+    display:none;
+    max-width:720px;
+    margin:0 auto;
+    padding:2rem 1.5rem 4rem;
+  }
+
+  /* Header */
+  .node-header{
+    margin-bottom:2rem;
+    padding-bottom:1.5rem;
+    border-bottom:1px solid var(--border);
+  }
+
+  .category-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:0.4rem;
+    padding:0.25rem 0.75rem;
+    border-radius:100px;
+    font-size:0.75rem;
+    font-weight:500;
+    letter-spacing:0.05em;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.1);
+    margin-bottom:1rem;
+    font-family:var(--font-mono);
+    text-transform:uppercase;
+  }
+
+  .category-dot{
+    width:8px;height:8px;
+    border-radius:50%;
+    display:inline-block;
+  }
+
+  .node-name-kr{
+    font-size:2rem;
+    font-weight:700;
+    color:#fff;
+    text-shadow:0 0 12px var(--accent-glow);
+    line-height:1.3;
+    margin-bottom:0.25rem;
+  }
+
+  .node-name-en{
+    font-size:0.9rem;
+    font-family:var(--font-mono);
+    color:var(--text-dim);
+    letter-spacing:0.08em;
+  }
+
+  /* Value Panel */
+  .value-panel{
+    background:var(--bg-card);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:1.5rem;
+    margin-bottom:1.5rem;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:1rem;
+  }
+
+  .value-main{
+    display:flex;
+    align-items:center;
+    gap:0.75rem;
+  }
+
+  .value-text{
+    font-size:1.4rem;
+    font-weight:700;
+    font-family:var(--font-mono);
+    color:#fff;
+    text-shadow:0 0 8px var(--accent-glow);
+  }
+
+  .trend-arrow{
+    font-size:1.3rem;
+    font-weight:700;
+  }
+  .trend-arrow.up{color:var(--trend-up);text-shadow:0 0 8px rgba(0,230,118,0.4)}
+  .trend-arrow.down{color:var(--trend-down);text-shadow:0 0 8px rgba(255,23,68,0.4)}
+  .trend-arrow.stable{color:var(--trend-stable);text-shadow:0 0 8px rgba(255,215,64,0.4)}
+
+  .time-badge{
+    font-size:0.7rem;
+    font-family:var(--font-mono);
+    padding:0.2rem 0.6rem;
+    border-radius:100px;
+    background:rgba(0,229,255,0.1);
+    border:1px solid var(--accent-dim);
+    color:var(--accent);
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    white-space:nowrap;
+  }
+
+  /* Section Cards */
+  .section{
+    margin-bottom:1.5rem;
+  }
+
+  .section-title{
+    font-size:0.8rem;
+    font-weight:500;
+    color:var(--accent);
+    text-transform:uppercase;
+    letter-spacing:0.12em;
+    margin-bottom:0.75rem;
+    display:flex;
+    align-items:center;
+    gap:0.5rem;
+    text-shadow:0 0 12px var(--accent-glow);
+  }
+
+  .section-title::before{
+    content:'';
+    display:inline-block;
+    width:3px;height:14px;
+    background:var(--accent);
+    border-radius:2px;
+    box-shadow:0 0 6px var(--accent-glow);
+  }
+
+  .card{
+    background:var(--bg-card);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:1.25rem 1.5rem;
+    line-height:1.85;
+    font-size:0.95rem;
+  }
+
+  /* Hidden Meaning - distinctive callout */
+  .callout{
+    background:rgba(15,25,40,0.9);
+    border:1px solid var(--border);
+    border-left:3px solid var(--accent);
+    border-radius:0 10px 10px 0;
+    padding:1.25rem 1.5rem;
+    line-height:1.85;
+    font-size:0.95rem;
+    position:relative;
+  }
+
+  .callout::before{
+    content:'';
+    position:absolute;
+    left:-3px;top:0;bottom:0;
+    width:3px;
+    background:var(--accent);
+    box-shadow:0 0 10px var(--accent-glow),0 0 20px rgba(0,229,255,0.1);
+  }
+
+  /* Source Table */
+  .source-table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:0.85rem;
+  }
+
+  .source-table th{
+    text-align:left;
+    font-weight:500;
+    color:var(--text-dim);
+    padding:0.5rem 0.75rem;
+    border-bottom:1px solid var(--border);
+    font-size:0.75rem;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+  }
+
+  .source-table td{
+    padding:0.6rem 0.75rem;
+    border-bottom:1px solid rgba(255,255,255,0.03);
+    vertical-align:middle;
+  }
+
+  .source-table tr:last-child td{border-bottom:none}
+
+  .source-name{
+    color:var(--text);
+    font-weight:400;
+  }
+
+  .source-type-badge{
+    display:inline-block;
+    padding:0.15rem 0.5rem;
+    border-radius:100px;
+    font-size:0.7rem;
+    font-weight:500;
+    letter-spacing:0.04em;
+    color:#fff;
+  }
+
+  .source-type-badge.official{background:rgba(0,229,255,0.25);color:var(--accent);border:1px solid rgba(0,229,255,0.3)}
+  .source-type-badge.research{background:rgba(179,136,255,0.2);color:var(--badge-research);border:1px solid rgba(179,136,255,0.3)}
+  .source-type-badge.news{background:rgba(255,145,0,0.2);color:var(--badge-news);border:1px solid rgba(255,145,0,0.3)}
+
+  .source-date{
+    font-family:var(--font-mono);
+    color:var(--text-dim);
+    font-size:0.8rem;
+  }
+
+  .source-link{
+    color:var(--accent);
+    text-decoration:none;
+    font-family:var(--font-mono);
+    font-size:0.8rem;
+    opacity:0.8;
+    transition:opacity 0.2s;
+  }
+  .source-link:hover{opacity:1;text-decoration:underline}
+
+  /* Reliability */
+  .reliability-row{
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:1.25rem;
+  }
+
+  .reliability-bar{
+    display:flex;
+    gap:4px;
+    align-items:center;
+  }
+
+  .reliability-seg{
+    width:18px;height:8px;
+    border-radius:2px;
+    background:rgba(255,255,255,0.08);
+    transition:background 0.3s;
+  }
+
+  .reliability-seg.filled{
+    background:var(--accent);
+    box-shadow:0 0 6px var(--accent-glow);
+  }
+
+  .reliability-score{
+    font-family:var(--font-mono);
+    font-weight:700;
+    font-size:0.9rem;
+    color:var(--accent);
+    margin-left:0.5rem;
+    text-shadow:0 0 8px var(--accent-glow);
+  }
+
+  .freshness-tag, .fact-badge{
+    display:inline-block;
+    padding:0.15rem 0.6rem;
+    border-radius:100px;
+    font-size:0.7rem;
+    font-family:var(--font-mono);
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+  }
+
+  .freshness-tag{
+    background:rgba(0,229,255,0.1);
+    border:1px solid var(--accent-dim);
+    color:var(--accent);
+  }
+
+  .fact-badge.fact{background:rgba(0,230,118,0.15);border:1px solid rgba(0,230,118,0.3);color:var(--trend-up)}
+  .fact-badge.opinion{background:rgba(255,23,68,0.15);border:1px solid rgba(255,23,68,0.3);color:var(--trend-down)}
+  .fact-badge.estimate{background:rgba(255,215,64,0.15);border:1px solid rgba(255,215,64,0.3);color:var(--trend-stable)}
+
+  .reliability-basis{
+    font-size:0.82rem;
+    color:var(--text-dim);
+    margin-top:0.75rem;
+    line-height:1.6;
+  }
+
+  /* Related pills */
+  .related-list{
+    display:flex;
+    flex-wrap:wrap;
+    gap:0.5rem;
+  }
+
+  .related-pill{
+    display:inline-block;
+    padding:0.3rem 0.85rem;
+    border-radius:100px;
+    font-size:0.78rem;
+    font-family:var(--font-mono);
+    background:rgba(0,229,255,0.06);
+    border:1px solid var(--accent-dim);
+    color:var(--accent);
+    cursor:pointer;
+    transition:all 0.2s;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+  }
+
+  .related-pill:hover{
+    background:rgba(0,229,255,0.15);
+    box-shadow:0 0 12px var(--accent-glow);
+    transform:translateY(-1px);
+  }
+
+  /* Category-specific section (for when clicking a category pentagon) */
+  .category-header{
+    margin-bottom:2rem;
+    padding-bottom:1.5rem;
+    border-bottom:1px solid var(--border);
+  }
+
+  .category-header .cat-name-kr{
+    font-size:2rem;
+    font-weight:700;
+    color:#fff;
+    text-shadow:0 0 12px var(--accent-glow);
+    line-height:1.3;
+    margin-bottom:0.25rem;
+  }
+
+  .category-header .cat-name-en{
+    font-size:0.9rem;
+    font-family:var(--font-mono);
+    color:var(--text-dim);
+    letter-spacing:0.08em;
+  }
+
+  .branch-list-item{
+    background:var(--bg-card);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:1rem 1.25rem;
+    margin-bottom:0.75rem;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    cursor:pointer;
+    transition:all 0.2s;
+  }
+
+  .branch-list-item:hover{
+    border-color:var(--accent);
+    background:rgba(15,25,40,0.95);
+    box-shadow:0 0 15px rgba(0,229,255,0.08);
+  }
+
+  .branch-list-item .bli-name{
+    font-weight:500;
+    color:#fff;
+  }
+
+  .branch-list-item .bli-en{
+    font-family:var(--font-mono);
+    font-size:0.78rem;
+    color:var(--text-dim);
+    margin-top:0.15rem;
+  }
+
+  .branch-list-item .bli-value{
+    font-family:var(--font-mono);
+    font-size:0.82rem;
+    color:var(--text-dim);
+    text-align:right;
+  }
+
+  /* Transitions */
+  .fade-in{animation:fadeIn 0.3s ease-out}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+  /* Responsive */
+  @media(max-width:600px){
+    html{font-size:14px}
+    #detail-view{padding:1.25rem 1rem 3rem}
+    .node-name-kr,.category-header .cat-name-kr{font-size:1.6rem}
+    .value-text{font-size:1.1rem}
+    .value-panel{flex-direction:column;align-items:flex-start}
+    .source-table{font-size:0.78rem}
+    .source-table th,.source-table td{padding:0.4rem 0.5rem}
+  }
+
+  /* Background grid lines */
+  body::before{
+    content:'';
+    position:fixed;
+    inset:0;
+    background:
+      linear-gradient(rgba(0,229,255,0.02) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(0,229,255,0.02) 1px,transparent 1px);
+    background-size:60px 60px;
+    pointer-events:none;
+    z-index:-1;
+  }
+
+  /* Country navigation bar */
+  #country-bar{
+    position:fixed;
+    top:0;left:0;right:0;
+    height:42px;
+    background:rgba(10,10,15,0.95);
+    border-bottom:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 1rem;
+    z-index:100;
+    backdrop-filter:blur(8px);
+  }
+  #country-bar .back-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:0.4rem;
+    padding:0.3rem 0.7rem;
+    border:1px solid var(--border);
+    border-radius:6px;
+    background:transparent;
+    color:var(--accent);
+    font-family:var(--font-mono);
+    font-size:0.75rem;
+    letter-spacing:0.05em;
+    cursor:pointer;
+    transition:all 0.2s;
+    text-decoration:none;
+  }
+  #country-bar .back-btn:hover{
+    background:var(--accent-dim);
+    border-color:var(--accent);
+    text-shadow:0 0 8px var(--accent-glow);
+  }
+  #country-bar .country-label{
+    font-family:var(--font-mono);
+    font-size:0.8rem;
+    color:var(--text-dim);
+    letter-spacing:0.08em;
+  }
+  #country-bar .country-name{
+    color:var(--accent);
+    font-weight:500;
+  }
+  body{ padding-top:42px; }
+  #empty-state{ min-height:calc(100vh - 42px); }
+
+  /* Embedded mode: hide country-bar when loaded inside GLFW WKWebView */
+  body.embedded { padding-top:0 !important; }
+  body.embedded #country-bar { display:none !important; }
+  body.embedded #empty-state { min-height:100vh; }
+</style>
+</head>
+<body>
+<script>
+// Detect embedded mode: loaded inside WKWebView (no location bar, no country URL param)
+(function(){
+  var isEmbedded = (window.navigator.standalone ||
+                    (!window.location.search.includes('country=')) &&
+                     window.innerWidth < 900);
+  // More reliable: if opened via file:// without ?country= param, it's embedded
+  if (!window.location.search.includes('country=')) {
+    document.body.classList.add('embedded');
+  }
+})();
+</script>
+
+<!-- Country Navigation Bar -->
+<div id="country-bar">
+  <a class="back-btn" href="country_select.html">&#x25C0; MAP</a>
+  <div class="country-label">
+    <span id="country-name-display" class="country-name"></span>
+    <span id="country-title-display"></span>
+  </div>
+</div>
+
+<!-- Empty State -->
+<div id="empty-state">
+  <div class="icon">
+    <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="40" cy="40" r="30" stroke="var(--accent)" stroke-width="1" stroke-dasharray="4 4" opacity="0.4"/>
+      <circle cx="40" cy="40" r="6" fill="var(--accent)" opacity="0.3"/>
+      <line x1="40" y1="10" x2="40" y2="28" stroke="var(--accent)" stroke-width="1" opacity="0.3"/>
+      <line x1="40" y1="52" x2="40" y2="70" stroke="var(--accent)" stroke-width="1" opacity="0.3"/>
+      <line x1="10" y1="40" x2="28" y2="40" stroke="var(--accent)" stroke-width="1" opacity="0.3"/>
+      <line x1="52" y1="40" x2="70" y2="40" stroke="var(--accent)" stroke-width="1" opacity="0.3"/>
+    </svg>
+  </div>
+  <div class="message">노드를 클릭하면 상세 정보가 여기에 표시됩니다</div>
+  <div class="sub">AWAITING NODE SELECTION</div>
+</div>
+
+<!-- Detail View -->
+<div id="detail-view"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  let economyData = null;
+  let newsData = null;
+  let lastFocusedId = '__init__';
+  let nodeIndex = {};    // id -> { node, categoryIdx, branchIdx }
+  let categoryIndex = {}; // id -> { category, categoryIdx }
+  let newsNodeIndex = {};     // id -> { node, categoryIdx, branchIdx, category }
+  let newsCategoryIndex = {}; // id -> { category, categoryIdx }
+
+  // ─── News auto-update state ───
+  let newsRefreshing    = false;
+  let newsNextUpdateSec = 0;
+  let lastNewsUpdated   = '';  // tracks news.json lastUpdated for change detection
+
+  // Read country from URL params or localStorage
+  const urlParams = new URLSearchParams(window.location.search);
+  const selectedCountry = urlParams.get('country') || localStorage.getItem('selectedCountry') || 'kr';
+  const selectedCountryName = localStorage.getItem('selectedCountryName') || '';
+
+  const emptyEl = document.getElementById('empty-state');
+  const detailEl = document.getElementById('detail-view');
+
+  // Update country bar display
+  const countryNameEl = document.getElementById('country-name-display');
+  const countryTitleEl = document.getElementById('country-title-display');
+  if (selectedCountryName) {
+    countryNameEl.textContent = selectedCountryName;
+    countryTitleEl.textContent = ' \u2014 ECONOMY MAP';
+  }
+
+  // ─── Load economy data ───
+  async function loadEconomy(){
+    try{
+      // Future: load country-specific file e.g. economy_us.json
+      const econFile = 'economy.json';
+      const resp = await fetch(econFile + '?t=' + Date.now());
+      economyData = await resp.json();
+      buildIndex();
+
+      // Update country bar from loaded data
+      if (economyData.country_kr) {
+        countryNameEl.textContent = economyData.country_kr;
+        countryTitleEl.textContent = ' \u2014 ' + (economyData.title || 'ECONOMY MAP');
+      }
+    }catch(e){
+      console.warn('economy.json load failed:', e);
+    }
+  }
+
+  function buildIndex(){
+    if(!economyData) return;
+    nodeIndex = {};
+    categoryIndex = {};
+    const cats = economyData.categories || [];
+    for(let ci = 0; ci < cats.length; ci++){
+      const cat = cats[ci];
+      categoryIndex[cat.id] = { category: cat, categoryIdx: ci };
+      const branches = cat.branches || [];
+      for(let bi = 0; bi < branches.length; bi++){
+        const br = branches[bi];
+        nodeIndex[br.id] = { node: br, categoryIdx: ci, branchIdx: bi, category: cat };
+      }
+    }
+    // Also index center/overview
+    if(economyData.center){
+      nodeIndex[economyData.center.id] = { node: economyData.center, categoryIdx: -1, branchIdx: -1, category: null };
+    }
+  }
+
+  // ─── Load news data ───
+  async function loadNews(){
+    try{
+      const resp = await fetch('news.json?t=' + Date.now());
+      newsData = await resp.json();
+      buildNewsIndex();
+    }catch(e){
+      console.warn('news.json load failed (optional):', e);
+    }
+  }
+
+  function buildNewsIndex(){
+    if(!newsData) return;
+    newsNodeIndex = {};
+    newsCategoryIndex = {};
+    const cats = newsData.categories || [];
+    for(let ci = 0; ci < cats.length; ci++){
+      const cat = cats[ci];
+      newsCategoryIndex[cat.id] = { category: cat, categoryIdx: ci };
+      const branches = cat.branches || [];
+      for(let bi = 0; bi < branches.length; bi++){
+        const br = branches[bi];
+        newsNodeIndex[br.id] = { node: br, categoryIdx: ci, branchIdx: bi, category: cat };
+      }
+    }
+    if(newsData.center){
+      newsNodeIndex[newsData.center.id] = { node: newsData.center, categoryIdx: -1, branchIdx: -1, category: null };
+    }
+  }
+
+  // ─── Polling ───
+  async function pollFocus(){
+    try{
+      const resp = await fetch('focused_node.json?t=' + Date.now());
+      const data = await resp.json();
+      const newId = data.id || null;
+      const nodeType = data.type || 'econ';
+
+      if(newId === lastFocusedId) return;
+      lastFocusedId = newId;
+
+      if(!newId || newId === 'null'){
+        showEmpty();
+        return;
+      }
+
+      // ─── NEWS nodes ───
+      if(nodeType === 'news'){
+        if(!newsData) await loadNews();
+        if(!newsData){ showEmpty(); return; }
+
+        // News center
+        if(newsNodeIndex[newId] && newsNodeIndex[newId].categoryIdx === -1){
+          renderNewsOverview();
+          return;
+        }
+        // News category (pentagon)
+        if(newsCategoryIndex[newId]){
+          renderNewsCategory(newsCategoryIndex[newId]);
+          return;
+        }
+        // News branch (article)
+        if(newsNodeIndex[newId]){
+          renderNewsNode(newsNodeIndex[newId]);
+          return;
+        }
+        // Fallback: try by categoryIdx/branchIdx
+        if(data.categoryIdx >= 0 && newsData.categories[data.categoryIdx]){
+          const cat = newsData.categories[data.categoryIdx];
+          if(data.branchIdx >= 0 && cat.branches && cat.branches[data.branchIdx]){
+            renderNewsNode({ node: cat.branches[data.branchIdx], categoryIdx: data.categoryIdx, branchIdx: data.branchIdx, category: cat });
+          }else{
+            renderNewsCategory({ category: cat, categoryIdx: data.categoryIdx });
+          }
+          return;
+        }
+        showEmpty();
+        return;
+      }
+
+      // ─── ECON nodes ───
+      if(!economyData){
+        await loadEconomy();
+      }
+
+      // Check if it's a category id
+      if(categoryIndex[newId]){
+        renderCategory(categoryIndex[newId]);
+        return;
+      }
+
+      // Check node index
+      const entry = nodeIndex[newId];
+      if(entry){
+        renderNode(entry);
+      }else{
+        // Maybe it's referenced by categoryIdx/branchIdx from the focus file
+        if(data.categoryIdx !== undefined && data.branchIdx !== undefined && economyData){
+          const cat = economyData.categories[data.categoryIdx];
+          if(cat){
+            if(data.branchIdx === -1 || data.branchIdx === null || data.branchIdx === undefined){
+              renderCategory({ category: cat, categoryIdx: data.categoryIdx });
+            }else{
+              const br = cat.branches[data.branchIdx];
+              if(br){
+                renderNode({ node: br, categoryIdx: data.categoryIdx, branchIdx: data.branchIdx, category: cat });
+              }else{
+                showEmpty();
+              }
+            }
+          }else{
+            showEmpty();
+          }
+        }else{
+          showEmpty();
+        }
+      }
+    }catch(e){
+      // silent - file might not exist yet
+    }
+  }
+
+  // ─── Display helpers ───
+  function showEmpty(){
+    emptyEl.style.display = 'flex';
+    detailEl.style.display = 'none';
+  }
+
+  function showDetail(html){
+    emptyEl.style.display = 'none';
+    detailEl.style.display = 'block';
+    detailEl.innerHTML = html;
+    detailEl.className = 'fade-in';
+  }
+
+  // ─── Trend helpers ───
+  function trendArrow(trend){
+    if(trend === 'up') return '<span class="trend-arrow up">&#9650;</span>';
+    if(trend === 'down') return '<span class="trend-arrow down">&#9660;</span>';
+    return '<span class="trend-arrow stable">&#9658;</span>';
+  }
+
+  function trendClass(trend){
+    if(trend === 'up') return 'up';
+    if(trend === 'down') return 'down';
+    return 'stable';
+  }
+
+  // ─── Time horizon labels ───
+  const timeLabels = {
+    daily:'일간',
+    weekly:'주간',
+    monthly:'월간',
+    quarterly:'분기',
+    annual:'연간'
+  };
+
+  // ─── Source type labels ───
+  function sourceTypeLabel(type){
+    if(type === 'official') return '공식통계';
+    if(type === 'research') return '연구자료';
+    if(type === 'news') return '뉴스';
+    return type;
+  }
+
+  function sourceTypeClass(type){
+    if(type === 'official') return 'official';
+    if(type === 'research') return 'research';
+    if(type === 'news') return 'news';
+    return '';
+  }
+
+  // ─── Fact/Opinion badge ───
+  function factBadgeLabel(val){
+    if(val === 'fact') return '사실';
+    if(val === 'opinion') return '의견';
+    if(val === 'estimate') return '추정';
+    return val;
+  }
+
+  // ─── Category color ───
+  function catColorCSS(color){
+    if(!color) return 'var(--accent)';
+    return 'rgb(' + Math.round(color[0]*255) + ',' + Math.round(color[1]*255) + ',' + Math.round(color[2]*255) + ')';
+  }
+
+  // ─── Render Branch Node ───
+  function renderNode(entry){
+    const n = entry.node;
+    const cat = entry.category;
+
+    // If this is the overview/center node with limited data
+    if(entry.categoryIdx === -1){
+      renderOverview(n);
+      return;
+    }
+
+    const catColor = cat ? catColorCSS(cat.color) : 'var(--accent)';
+    const catName = cat ? cat.name_kr : '';
+    const catNameEn = cat ? cat.name : '';
+
+    let html = '';
+
+    // Header
+    html += '<div class="node-header">';
+    if(cat){
+      html += '<div class="category-badge" style="border-color:' + catColor + '30">';
+      html += '<span class="category-dot" style="background:' + catColor + ';box-shadow:0 0 6px ' + catColor + '80"></span>';
+      html += esc(catName) + ' / ' + esc(catNameEn);
+      html += '</div>';
+    }
+    html += '<div class="node-name-kr">' + esc(n.name_kr) + '</div>';
+    html += '<div class="node-name-en">' + esc(n.name || '') + (n.summary_3d ? ' \u2014 ' + esc(n.summary_3d) : '') + '</div>';
+    html += '</div>';
+
+    // Value Panel
+    if(n.value){
+      html += '<div class="value-panel">';
+      html += '<div class="value-main">';
+      html += trendArrow(n.trend);
+      html += '<span class="value-text">' + esc(n.value) + '</span>';
+      html += '</div>';
+      if(n.time_horizon){
+        html += '<span class="time-badge">' + esc(timeLabels[n.time_horizon] || n.time_horizon) + '</span>';
+      }
+      html += '</div>';
+    }
+
+    // Description
+    if(n.description_kr){
+      html += '<div class="section">';
+      html += '<div class="section-title">\uc26c\uc6b4 \uc124\uba85</div>';
+      html += '<div class="card">' + esc(n.description_kr) + '</div>';
+      html += '</div>';
+    }
+
+    // Hidden meaning
+    if(n.hidden_meaning_kr){
+      html += '<div class="section">';
+      html += '<div class="section-title">\uc228\uaca8\uc9c4 \uc758\ubbf8</div>';
+      html += '<div class="callout">' + esc(n.hidden_meaning_kr) + '</div>';
+      html += '</div>';
+    }
+
+    // Action hint
+    if(n.action_hint_kr){
+      html += '<div class="section">';
+      html += '<div class="section-title">\ud589\ub3d9 \ubc29\ud5a5</div>';
+      html += '<div class="card">' + esc(n.action_hint_kr) + '</div>';
+      html += '</div>';
+    }
+
+    // Sources
+    if(n.sources && n.sources.length > 0){
+      html += '<div class="section">';
+      html += '<div class="section-title">\ucd9c\ucc98</div>';
+      html += '<div class="card" style="padding:0.5rem 0;overflow-x:auto">';
+      html += '<table class="source-table">';
+      html += '<thead><tr><th>\uc774\ub984</th><th>\uc720\ud615</th><th>\ub0a0\uc9dc</th><th>URL</th></tr></thead>';
+      html += '<tbody>';
+      for(const s of n.sources){
+        html += '<tr>';
+        html += '<td class="source-name">' + esc(s.name) + '</td>';
+        html += '<td><span class="source-type-badge ' + sourceTypeClass(s.type) + '">' + sourceTypeLabel(s.type) + '</span></td>';
+        html += '<td class="source-date">' + esc(s.date || '') + '</td>';
+        html += '<td><a class="source-link" href="' + escAttr(s.url) + '" target="_blank" rel="noopener">\ub9c1\ud06c \u2197</a></td>';
+        html += '</tr>';
+      }
+      html += '</tbody></table></div>';
+      html += '</div>';
+    }
+
+    // Reliability
+    if(n.reliability){
+      const r = n.reliability;
+      html += '<div class="section">';
+      html += '<div class="section-title">\uc2e0\ub8b0\ub3c4</div>';
+      html += '<div class="card">';
+      html += '<div class="reliability-row">';
+
+      // Score bar
+      html += '<div class="reliability-bar">';
+      for(let i = 1; i <= 10; i++){
+        html += '<div class="reliability-seg' + (i <= r.score ? ' filled' : '') + '"></div>';
+      }
+      html += '<span class="reliability-score">' + r.score + '/10</span>';
+      html += '</div>';
+
+      // Freshness
+      if(r.freshness){
+        html += '<span class="freshness-tag">' + esc(timeLabels[r.freshness] || r.freshness) + '</span>';
+      }
+
+      // Fact badge
+      if(r.factOrOpinion){
+        html += '<span class="fact-badge ' + r.factOrOpinion + '">' + factBadgeLabel(r.factOrOpinion) + '</span>';
+      }
+
+      html += '</div>'; // reliability-row
+
+      if(r.basis){
+        html += '<div class="reliability-basis">' + esc(r.basis) + '</div>';
+      }
+
+      html += '</div></div>'; // card, section
+    }
+
+    // Related
+    if(n.related && n.related.length > 0){
+      html += '<div class="section">';
+      html += '<div class="section-title">\uc5f0\uad00 \uc9c0\ud45c</div>';
+      html += '<div class="related-list">';
+      for(const rid of n.related){
+        const rEntry = nodeIndex[rid];
+        const label = rEntry ? rEntry.node.name_kr + ' (' + rid.toUpperCase() + ')' : rid.toUpperCase();
+        html += '<span class="related-pill" data-id="' + escAttr(rid) + '" onclick="window.__viewerClickRelated(\'' + escAttr(rid) + '\')">' + esc(label) + '</span>';
+      }
+      html += '</div>';
+      html += '</div>';
+    }
+
+    showDetail(html);
+  }
+
+  // ─── Render Overview/Center ───
+  function renderOverview(n){
+    let html = '';
+    html += '<div class="node-header">';
+    html += '<div class="node-name-kr">' + esc(n.name_kr || 'ECONOMY') + '</div>';
+    html += '<div class="node-name-en">' + esc(n.name || '') + '</div>';
+    html += '</div>';
+
+    if(n.description_kr){
+      html += '<div class="section">';
+      html += '<div class="section-title">\uc26c\uc6b4 \uc124\uba85</div>';
+      html += '<div class="card">' + esc(n.description_kr) + '</div>';
+      html += '</div>';
+    }
+
+    // Show categories as branch items
+    if(economyData && economyData.categories){
+      html += '<div class="section">';
+      html += '<div class="section-title">\uce74\ud14c\uace0\ub9ac</div>';
+      for(const cat of economyData.categories){
+        const col = catColorCSS(cat.color);
+        html += '<div class="branch-list-item" onclick="window.__viewerClickCategory(\'' + escAttr(cat.id) + '\')">';
+        html += '<div><div class="bli-name" style="color:' + col + '">' + esc(cat.name_kr) + '</div>';
+        html += '<div class="bli-en">' + esc(cat.name) + ' \u2014 ' + (cat.branches ? cat.branches.length : 0) + '\uac1c \uc9c0\ud45c</div></div>';
+        html += '</div>';
+      }
+      html += '</div>';
+    }
+
+    showDetail(html);
+  }
+
+  // ─── Render Category View ───
+  function renderCategory(entry){
+    const cat = entry.category;
+    const catColor = catColorCSS(cat.color);
+
+    let html = '';
+    html += '<div class="category-header">';
+    html += '<div class="cat-name-kr" style="color:' + catColor + '">' + esc(cat.name_kr) + '</div>';
+    html += '<div class="cat-name-en">' + esc(cat.name) + ' \u2014 ' + esc(cat.summary_3d || '') + '</div>';
+    html += '</div>';
+
+    // Branch list
+    if(cat.branches && cat.branches.length > 0){
+      html += '<div class="section">';
+      html += '<div class="section-title">\ud3ec\ud568 \uc9c0\ud45c (' + cat.branches.length + ')</div>';
+      for(const br of cat.branches){
+        const tc = trendClass(br.trend);
+        const arrow = br.trend === 'up' ? '\u25b2' : br.trend === 'down' ? '\u25bc' : '\u25b6';
+        html += '<div class="branch-list-item" onclick="window.__viewerClickRelated(\'' + escAttr(br.id) + '\')">';
+        html += '<div><div class="bli-name">' + esc(br.name_kr) + '</div>';
+        html += '<div class="bli-en">' + esc(br.name) + '</div></div>';
+        html += '<div class="bli-value"><span class="trend-arrow ' + tc + '">' + arrow + '</span> ' + esc(br.value || '') + '</div>';
+        html += '</div>';
+      }
+      html += '</div>';
+    }
+
+    showDetail(html);
+  }
+
+  // ─── Render News Article Node ───
+  function renderNewsNode(entry){
+    const n = entry.node;
+    const cat = entry.category;
+
+    const catColor = cat ? catColorCSS(cat.color) : 'var(--accent)';
+    const catName = cat ? cat.name_kr : '';
+    const catNameEn = cat ? cat.name : '';
+
+    let html = '';
+
+    // Header
+    html += '<div class="node-header">';
+    if(cat){
+      html += '<div class="category-badge" style="border-color:' + catColor + '30">';
+      html += '<span class="category-dot" style="background:' + catColor + ';box-shadow:0 0 6px ' + catColor + '80"></span>';
+      html += '\uD83D\uDCF0 ' + esc(catName) + ' / ' + esc(catNameEn);
+      html += '</div>';
+    }
+    html += '<div class="node-name-kr">' + esc(n.name_kr) + '</div>';
+    if(n.source){
+      html += '<div class="node-name-en" style="color:' + catColor + '">' + esc(n.source) + '</div>';
+    }
+    html += '</div>';
+
+    // Score + Source + Date panel
+    const score = n.score || 1;
+    const scoreColor = score >= 6 ? '#ff6b35' : score >= 4 ? '#ffd740' : 'var(--text-dim)';
+    const scoreDots  = '●'.repeat(score) + '○'.repeat(10 - score);
+    html += '<div class="value-panel">';
+    html += '<div class="value-main">';
+    html += '<span class="trend-arrow stable">\u25B6</span>';
+    html += '<span class="value-text" style="font-size:1rem">' + esc(n.source || 'NEWS') + '</span>';
+    html += '</div>';
+    html += '<div style="display:flex;gap:0.5rem;align-items:center">';
+    // Score badge
+    html += '<span style="font-family:var(--font-mono);font-size:0.75rem;color:' + scoreColor + ';letter-spacing:0.04em" title="중요도 점수 ' + score + '/10">';
+    html += score + '<span style="font-size:0.6rem;opacity:0.6">/10</span></span>';
+    if(n.pubDate){
+      html += '<span class="time-badge">' + esc(formatNewsDate(n.pubDate)) + '</span>';
+    }
+    html += '</div>';
+    html += '</div>';
+
+    // 10NeAlg 신호 (소스 확인 + 키워드)
+    const hasSources  = n.sources && n.sources.length > 0;
+    const hasKeywords = n.matched_keywords && n.matched_keywords.length > 0;
+    if(hasSources || hasKeywords){
+      html += '<div class="section">';
+      html += '<div class="section-title">신호 분석</div>';
+      html += '<div class="card" style="display:flex;flex-wrap:wrap;gap:0.6rem;padding:1rem 1.25rem">';
+      if(hasSources){
+        html += '<div style="width:100%;font-size:0.8rem;color:var(--text-dim);margin-bottom:0.25rem">해외 교차 출처</div>';
+        for(const src of n.sources){
+          html += '<span class="freshness-tag">' + esc(src.toUpperCase()) + '</span>';
+        }
+      }
+      if(hasKeywords){
+        html += '<div style="width:100%;font-size:0.8rem;color:var(--text-dim);margin:0.5rem 0 0.25rem">매칭 키워드</div>';
+        for(const kw of n.matched_keywords){
+          html += '<span style="font-family:var(--font-mono);font-size:0.72rem;padding:0.15rem 0.5rem;border-radius:100px;background:rgba(0,229,255,0.06);border:1px solid rgba(0,229,255,0.2);color:var(--accent)">' + esc(kw) + '</span>';
+        }
+      }
+      html += '</div>';
+      html += '</div>';
+    }
+
+    // Link to full article
+    if(n.link){
+      html += '<div class="section">';
+      html += '<div class="section-title">\uAE30\uC0AC \uC6D0\uBB38</div>';
+      html += '<div class="card" style="text-align:center;padding:1.25rem">';
+      html += '<a class="source-link" href="' + escAttr(n.link) + '" target="_blank" rel="noopener" style="font-size:1rem;opacity:1">';
+      html += '\uD83D\uDD17 \uC6D0\uBB38 \uBCF4\uAE30 \u2197</a>';
+      html += '</div>';
+      html += '</div>';
+    }
+
+    // Related articles (score 내림차순)
+    if(cat && cat.branches && cat.branches.length > 1){
+      const others = cat.branches.filter(b => b.id !== n.id)
+                                  .sort((a,b) => (b.score||1) - (a.score||1));
+      html += '<div class="section">';
+      html += '<div class="section-title">\uAC19\uC740 \uCE74\uD14C\uACE0\uB9AC \uB274\uC2A4 (' + others.length + ')</div>';
+      for(const br of others){
+        const bs = br.score || 1;
+        const bc = bs >= 6 ? '#ff6b35' : bs >= 4 ? '#ffd740' : 'var(--text-dim)';
+        html += '<div class="branch-list-item" onclick="window.__viewerClickNews(\'' + escAttr(br.id) + '\')">';
+        html += '<div style="flex:1"><div class="bli-name">' + esc(br.name_kr) + '</div>';
+        html += '<div class="bli-en">' + esc(br.source || '') + '</div></div>';
+        html += '<span style="font-family:var(--font-mono);font-size:0.75rem;color:' + bc + ';white-space:nowrap">' + bs + '/10</span>';
+        html += '</div>';
+      }
+      html += '</div>';
+    }
+
+    // Timer + manual refresh button
+    html += newsTimerHTML();
+
+    showDetail(html);
+  }
+
+  // ─── Render News Category ───
+  function renderNewsCategory(entry){
+    const cat = entry.category;
+    const catColor = catColorCSS(cat.color);
+
+    let html = '';
+    html += '<div class="category-header">';
+    html += '<div class="cat-name-kr" style="color:' + catColor + '">\uD83D\uDCF0 ' + esc(cat.name_kr) + '</div>';
+    html += '<div class="cat-name-en">' + esc(cat.name) + ' \u2014 ' + esc(cat.summary_3d || '') + '</div>';
+    html += '</div>';
+
+    if(cat.branches && cat.branches.length > 0){
+      html += '<div class="section">';
+      html += '<div class="section-title">\uD5E4\uB4DC\uB77C\uC778 (' + cat.branches.length + ')</div>';
+      for(const br of cat.branches){
+        html += '<div class="branch-list-item" onclick="window.__viewerClickNews(\'' + escAttr(br.id) + '\')">';
+        html += '<div style="flex:1;min-width:0">';
+        html += '<div class="bli-name" style="white-space:normal;line-height:1.4">' + esc(br.name_kr) + '</div>';
+        html += '<div class="bli-en">' + esc(br.source || '') + (br.pubDate ? ' \u2014 ' + formatNewsDate(br.pubDate) : '') + '</div>';
+        html += '</div>';
+        html += '</div>';
+      }
+      html += '</div>';
+    }
+
+    // Timer + manual refresh button
+    html += newsTimerHTML();
+
+    showDetail(html);
+  }
+
+  // ─── Render News Overview (Center node) ───
+  function renderNewsOverview(){
+    let html = '';
+    html += '<div class="node-header">';
+    html += '<div class="node-name-kr">\uD83D\uDCF0 ' + esc(newsData.title_kr || '\uB274\uC2A4') + '</div>';
+    html += '<div class="node-name-en">' + esc(newsData.title || 'NEWS MAP') + '</div>';
+    if(newsData.lastUpdated){
+      html += '<div class="node-name-en" style="margin-top:0.5rem">\uC5C5\uB370\uC774\uD2B8: ' + esc(newsData.lastUpdated) + '</div>';
+    }
+    html += '</div>';
+
+    if(newsData.categories){
+      html += '<div class="section">';
+      html += '<div class="section-title">\uCE74\uD14C\uACE0\uB9AC</div>';
+      for(const cat of newsData.categories){
+        const col = catColorCSS(cat.color);
+        html += '<div class="branch-list-item" onclick="window.__viewerClickNewsCategory(\'' + escAttr(cat.id) + '\')">';
+        html += '<div><div class="bli-name" style="color:' + col + '">\uD83D\uDCF0 ' + esc(cat.name_kr) + '</div>';
+        html += '<div class="bli-en">' + esc(cat.name) + ' \u2014 ' + (cat.branches ? cat.branches.length : 0) + '\uAC1C \uAE30\uC0AC</div></div>';
+        html += '</div>';
+      }
+      html += '</div>';
+    }
+
+    // Timer + manual refresh button
+    html += newsTimerHTML();
+
+    showDetail(html);
+  }
+
+  // ─── News date formatter ───
+  function formatNewsDate(dateStr){
+    try{
+      const d = new Date(dateStr);
+      if(isNaN(d.getTime())) return dateStr;
+      const mm = (d.getMonth()+1).toString().padStart(2,'0');
+      const dd = d.getDate().toString().padStart(2,'0');
+      const hh = d.getHours().toString().padStart(2,'0');
+      const mi = d.getMinutes().toString().padStart(2,'0');
+      return mm + '/' + dd + ' ' + hh + ':' + mi;
+    }catch(e){ return dateStr; }
+  }
+
+  // ─── News status polling ───
+  async function pollNewsStatus(){
+    try{
+      const resp = await fetch('news_status.json?t=' + Date.now());
+      const data = await resp.json();
+      newsNextUpdateSec = data.nextUpdateSec || 0;
+      newsRefreshing    = data.refreshing    || false;
+
+      // Detect news data refresh → reload JSON + re-render current view
+      if(data.lastUpdated && data.lastUpdated !== '' && data.lastUpdated !== lastNewsUpdated){
+        if(lastNewsUpdated !== ''){
+          // Data actually changed — force reload
+          newsData = null;
+          await loadNews();
+          // Nudge pollFocus so it re-renders the current news node
+          const prevId = lastFocusedId;
+          lastFocusedId = '__news_reload__';
+          setTimeout(async ()=>{ lastFocusedId = prevId; await pollFocus(); }, 50);
+        }
+        lastNewsUpdated = data.lastUpdated;
+      }
+
+      updateNewsTimerDisplay();
+    }catch(e){/* news_status.json may not exist yet */}
+  }
+
+  function updateNewsTimerDisplay(){
+    const timerEl = document.getElementById('news-timer-text');
+    const btnEl   = document.getElementById('news-refresh-btn');
+    if(!timerEl) return;
+    if(newsRefreshing){
+      timerEl.textContent = '뉴스 업데이트 중...';
+      if(btnEl) btnEl.disabled = true;
+    } else {
+      const m = Math.floor(newsNextUpdateSec / 60);
+      const s = (newsNextUpdateSec % 60).toString().padStart(2,'0');
+      timerEl.textContent = '다음 업데이트: ' + m + '분 ' + s + '초';
+      if(btnEl) btnEl.disabled = false;
+    }
+  }
+
+  // Returns the HTML block for the timer + manual refresh button.
+  // Appended to every news node/category/overview view.
+  function newsTimerHTML(){
+    const refreshing = newsRefreshing;
+    const secs = newsNextUpdateSec;
+    const m = Math.floor(secs / 60);
+    const s = (secs % 60).toString().padStart(2,'0');
+    const timerText = refreshing ? '뉴스 업데이트 중...' : ('다음 업데이트: ' + m + '분 ' + s + '초');
+    return '<div class="section" id="news-timer-section">'
+      + '<div class="section-title" style="font-size:0.75rem;opacity:0.6">뉴스 업데이트</div>'
+      + '<div class="card" style="display:flex;justify-content:space-between;align-items:center;padding:0.65rem 1.25rem;gap:0.75rem">'
+      + '<span id="news-timer-text" style="font-family:var(--font-mono);font-size:0.75rem;color:var(--text-dim)">'
+      + esc(timerText)
+      + '</span>'
+      + '<button id="news-refresh-btn" onclick="window.__refreshNews()"'
+      + (refreshing ? ' disabled' : '')
+      + ' style="background:rgba(100,30,200,0.12);border:1px solid rgba(100,30,200,0.3);color:#b388ff;'
+      + 'font-size:0.72rem;padding:0.3rem 0.7rem;border-radius:4px;cursor:pointer;white-space:nowrap;'
+      + 'transition:background 0.2s">🔄 수동 새로고침</button>'
+      + '</div></div>';
+  }
+
+  // Send refresh request to C++ via WKScriptMessageHandler
+  window.__refreshNews = function(){
+    if(!confirm('모든 뉴스가 최신화 되고 일부 뉴스는 사라질 수 있습니다.\n새로고침 하시겠습니까?')) return;
+    if(window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.refreshNews){
+      window.webkit.messageHandlers.refreshNews.postMessage('refresh');
+    }
+  };
+
+  // ─── Click handlers ───
+  // Send navigation message to C++ (GLFW WKWebView)
+  function notifyNav(id){
+    if(window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.navToNode){
+      window.webkit.messageHandlers.navToNode.postMessage(id);
+    }
+  }
+
+  window.__viewerClickRelated = function(id){
+    const entry = nodeIndex[id];
+    if(entry){
+      lastFocusedId = id;
+      renderNode(entry);
+      window.scrollTo({top:0,behavior:'smooth'});
+      notifyNav(id);
+    }
+  };
+
+  window.__viewerClickCategory = function(id){
+    const entry = categoryIndex[id];
+    if(entry){
+      lastFocusedId = id;
+      renderCategory(entry);
+      window.scrollTo({top:0,behavior:'smooth'});
+      notifyNav(id);
+    }
+  };
+
+  window.__viewerClickNews = function(id){
+    const entry = newsNodeIndex[id];
+    if(entry){
+      lastFocusedId = id;
+      renderNewsNode(entry);
+      window.scrollTo({top:0,behavior:'smooth'});
+      notifyNav(id);
+    }
+  };
+
+  window.__viewerClickNewsCategory = function(id){
+    const entry = newsCategoryIndex[id];
+    if(entry){
+      lastFocusedId = id;
+      renderNewsCategory(entry);
+      window.scrollTo({top:0,behavior:'smooth'});
+      notifyNav(id);
+    }
+  };
+
+  // ─── Escape helpers ───
+  function esc(s){
+    if(!s) return '';
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function escAttr(s){
+    if(!s) return '';
+    return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/'/g,'&#39;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  // ─── Init ───
+  Promise.all([loadEconomy(), loadNews()]).then(function(){
+    pollFocus();
+    setInterval(pollFocus, 500);
+    // Poll news_status.json every second for timer display + change detection
+    pollNewsStatus();
+    setInterval(pollNewsStatus, 1000);
+  });
+
+})();
+</script>
+</body>
+</html>

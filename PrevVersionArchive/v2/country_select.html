@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECONOMY MAP - 9Pikaso</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #0a0a0f; overflow: hidden; font-family: 'Courier New', monospace; color: #00e5ff; }
+
+canvas {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#ui-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+}
+
+#title {
+  position: absolute;
+  top: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 28px;
+  letter-spacing: 8px;
+  color: #00e5ff;
+  text-shadow: 0 0 20px rgba(0,229,255,0.6), 0 0 40px rgba(0,229,255,0.3);
+  text-align: center;
+  user-select: none;
+}
+
+#subtitle {
+  position: absolute;
+  top: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  letter-spacing: 6px;
+  color: rgba(0,229,255,0.5);
+  text-align: center;
+  user-select: none;
+}
+
+#watermark {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  color: rgba(0,229,255,0.2);
+  user-select: none;
+}
+
+#country-label {
+  position: absolute;
+  display: none;
+  background: rgba(10,10,15,0.9);
+  border: 1px solid rgba(0,229,255,0.5);
+  padding: 8px 14px;
+  font-size: 13px;
+  color: #00e5ff;
+  text-shadow: 0 0 6px rgba(0,229,255,0.4);
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 20;
+}
+
+#country-label .kr-name {
+  font-size: 15px;
+  margin-bottom: 2px;
+}
+
+#country-label .en-name {
+  font-size: 10px;
+  color: rgba(0,229,255,0.6);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+#country-label .coming-soon {
+  font-size: 10px;
+  color: #ff8c00;
+  letter-spacing: 2px;
+  margin-top: 4px;
+}
+
+#coming-soon-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 24px;
+  letter-spacing: 6px;
+  color: #ff8c00;
+  text-shadow: 0 0 20px rgba(255,140,0,0.6);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 30;
+  transition: none;
+}
+
+#transition-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 16px;
+  letter-spacing: 4px;
+  color: #00e5ff;
+  text-shadow: 0 0 20px rgba(0,229,255,0.8);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 30;
+}
+
+#current-country {
+  position: absolute;
+  bottom: 40px;
+  right: 20px;
+  font-size: 11px;
+  color: rgba(0,229,255,0.4);
+  border: 1px solid rgba(0,229,255,0.15);
+  padding: 6px 12px;
+  display: none;
+  user-select: none;
+}
+
+#fade-overlay {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 50;
+}
+</style>
+</head>
+<body>
+<canvas id="mapCanvas"></canvas>
+<div id="ui-overlay">
+  <div id="title">ECONOMY MAP</div>
+  <div id="subtitle">SELECT YOUR COUNTRY</div>
+  <div id="watermark">// 9Pikaso v2.0</div>
+  <div id="country-label">
+    <div class="kr-name"></div>
+    <div class="en-name"></div>
+    <div class="coming-soon"></div>
+  </div>
+  <div id="coming-soon-overlay">COMING SOON</div>
+  <div id="transition-text"></div>
+  <div id="current-country"></div>
+  <div id="fade-overlay"></div>
+</div>
+
+<script>
+(function() {
+  'use strict';
+
+  // ─── Country Data ───
+  const countries = [
+    {
+      id: 'kr', name: 'South Korea', name_kr: '대한민국', available: true,
+      center: [127.5, 36.5],
+      outlines: [[[126,38.3],[127,38.6],[128.3,38.5],[129.4,37.5],[129.5,36],[129.2,35.2],[128.5,34.8],[127,34.8],[126.2,35.5],[125.8,37]]]
+    },
+    {
+      id: 'us', name: 'United States', name_kr: '미국', available: false,
+      center: [-98, 38],
+      outlines: [[[-125,48.5],[-124,46],[-124.5,42],[-120,35],[-117,33],[-112,32],[-108,31],[-104,29],[-100,26],[-97,26],[-94,29],[-90,29],[-88,30],[-85,31],[-82,25],[-80,25],[-80.5,32],[-76,35],[-74,39],[-72,41],[-70,42],[-67,45],[-67.5,47],[-70,47.5],[-75,45],[-83,46],[-88,48],[-95,49],[-105,49],[-117,49],[-123,48.5],[-125,48.5]]]
+    },
+    {
+      id: 'jp', name: 'Japan', name_kr: '일본', available: false,
+      center: [138, 37],
+      outlines: [
+        [[130.5,33.5],[132,34.5],[135,34.5],[137,35],[139.5,35.5],[140,36.5],[140,38.5],[140,40],[141,41],[139.5,40],[138,38],[136,36.5],[134,34],[131,33.5],[130.5,33.5]],
+        [[140,42],[141.5,43],[145,43.5],[145.5,42.5],[143,42],[141,41.5],[140,42]],
+        [[130,33.5],[131.5,33.5],[131.5,32],[130.5,31],[129.5,32],[130,33.5]]
+      ]
+    },
+    {
+      id: 'cn', name: 'China', name_kr: '중국', available: false,
+      center: [104, 35],
+      outlines: [[[74,40],[80,44],[87,48],[97,49],[105,53],[110,45],[115,45],[119,42],[121,39],[122,37],[121,30],[118,25],[110,21],[108,22],[104,23],[100,22],[98,24],[97,28],[92,28],[87,28],[80,35],[74,40]]]
+    },
+    {
+      id: 'de', name: 'Germany', name_kr: '독일', available: false,
+      center: [10, 51],
+      outlines: [[[6,47.5],[6,49],[6,50.5],[6,54],[8.5,55],[10,54.5],[12,54.5],[14.5,54],[15,51],[14.5,50],[13,48.5],[12,47.5],[10,47.5],[8,48],[6,47.5]]]
+    },
+    {
+      id: 'gb', name: 'United Kingdom', name_kr: '영국', available: false,
+      center: [-2, 54],
+      outlines: [[[-5.5,50],[-3,50.5],[0,51],[1.5,52.5],[0,53],[-1,54],[-3,55.5],[-5,58],[-6,57.5],[-5.5,56],[-4.5,55],[-3,53.5],[-3,52],[-5.5,50]]]
+    },
+    {
+      id: 'fr', name: 'France', name_kr: '프랑스', available: false,
+      center: [2, 46],
+      outlines: [[[-1.5,43],[0,43],[-1,44],[-2,47],[-4,48.5],[-1.5,48.5],[1,49],[2.5,51],[5,49],[7.5,48],[7,44],[6.5,43.5],[3,43],[-1.5,43]]]
+    },
+    {
+      id: 'in', name: 'India', name_kr: '인도', available: false,
+      center: [79, 22],
+      outlines: [[[68,24],[70,28],[72,33],[73,36],[78,35],[80,32],[85,28],[88,22],[88,18],[85,15],[80,8.5],[77,8.5],[76,11],[74,15],[73,20],[68,24]]]
+    },
+    {
+      id: 'br', name: 'Brazil', name_kr: '브라질', available: false,
+      center: [-52, -14],
+      outlines: [[[-74,-5],[-70,0],[-65,2],[-58,5],[-52,2],[-45,-1],[-35,-5],[-35,-10],[-38,-15],[-39,-18],[-42,-22],[-48,-28],[-54,-34],[-57,-30],[-58,-22],[-60,-15],[-65,-10],[-74,-5]]]
+    },
+    {
+      id: 'au', name: 'Australia', name_kr: '호주', available: false,
+      center: [134, -25],
+      outlines: [[[115,-34],[115,-30],[118,-22],[122,-18],[127,-14],[130,-12],[133,-12],[137,-12],[141,-17],[145,-18],[148,-20],[152,-26],[154,-28],[151,-34],[148,-38],[142,-39],[137,-37],[132,-34],[125,-34],[118,-34],[115,-34]]]
+    },
+    {
+      id: 'ru', name: 'Russia', name_kr: '러시아', available: false,
+      center: [100, 60],
+      outlines: [[[28,56],[30,60],[33,62],[40,65],[50,68],[65,70],[80,72],[100,72],[120,70],[140,65],[150,60],[160,57],[170,60],[180,65],[180,53],[170,53],[155,48],[140,46],[130,48],[120,52],[105,52],[95,50],[80,55],[60,57],[50,52],[40,48],[30,50],[28,56]]]
+    },
+    {
+      id: 'ca', name: 'Canada', name_kr: '캐나다', available: false,
+      center: [-100, 58],
+      outlines: [[[-141,60],[-130,54],[-125,49],[-123,49],[-110,49],[-95,49],[-88,48],[-83,46],[-75,45],[-67,47],[-60,47],[-52,47],[-55,52],[-60,54],[-63,58],[-70,60],[-80,63],[-92,68],[-100,70],[-110,68],[-120,65],[-130,60],[-141,60]]]
+    },
+    {
+      id: 'mx', name: 'Mexico', name_kr: '멕시코', available: false,
+      center: [-102, 23],
+      outlines: [[[-117,33],[-115,30],[-112,29],[-109,24],[-105,20],[-97,16],[-92,15],[-87,18],[-87,21],[-90,21],[-95,19],[-97,22],[-100,20],[-105,20],[-105,24],[-100,26],[-104,29],[-108,31],[-117,33]]]
+    },
+    {
+      id: 'sa', name: 'Saudi Arabia', name_kr: '사우디아라비아', available: false,
+      center: [45, 24],
+      outlines: [[[35,29],[37,27],[36.5,20],[40,16],[42,15],[44,12.5],[48,14],[51,16],[55,17],[56,24],[51,24],[50,26],[48,29],[44,32],[39,32],[35,29]]]
+    },
+    {
+      id: 'sg', name: 'Singapore', name_kr: '싱가포르', available: false,
+      center: [103.8, 1.35],
+      outlines: [],
+      isPoint: true
+    }
+  ];
+
+  // ─── Canvas Setup ───
+  const canvas = document.getElementById('mapCanvas');
+  const ctx = canvas.getContext('2d');
+  let W, H;
+  const PAD = 0.10;
+
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  // ─── Projection ───
+  function lonLatToXY(lon, lat) {
+    const x = PAD * W + ((lon + 180) / 360) * W * (1 - 2 * PAD);
+    const y = PAD * H + ((90 - lat) / 180) * H * (1 - 2 * PAD);
+    return [x, y];
+  }
+
+  function xyToLonLat(x, y) {
+    const lon = ((x - PAD * W) / (W * (1 - 2 * PAD))) * 360 - 180;
+    const lat = 90 - ((y - PAD * H) / (H * (1 - 2 * PAD))) * 180;
+    return [lon, lat];
+  }
+
+  // ─── State ───
+  let hoveredCountry = null;
+  let mouseX = 0, mouseY = 0;
+  let scanLineY = 0;
+  let animTime = 0;
+  let transitioning = false;
+  let transitionCountry = null;
+  let transitionStart = 0;
+  let comingSoonAlpha = 0;
+  let comingSoonShake = 0;
+  let comingSoonTimer = null;
+
+  // Camera
+  let camScale = 1;
+  let camOffX = 0;
+  let camOffY = 0;
+  let targetScale = 1;
+  let targetOffX = 0;
+  let targetOffY = 0;
+
+  // Grid intensity for transition
+  let gridIntensity = 1;
+  let perspectiveGrid = 0;
+
+  // ─── Hit Testing ───
+  function pointInPolygon(px, py, poly) {
+    let inside = false;
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      const [xi, yi] = lonLatToXY(poly[i][0], poly[i][1]);
+      const [xj, yj] = lonLatToXY(poly[j][0], poly[j][1]);
+      if (((yi > py) !== (yj > py)) && (px < (xj - xi) * (py - yi) / (yj - yi) + xi)) {
+        inside = !inside;
+      }
+    }
+    return inside;
+  }
+
+  function getCountryAtPoint(x, y) {
+    // Reverse camera transform
+    const rx = (x - W/2) / camScale + W/2 - camOffX;
+    const ry = (y - H/2) / camScale + H/2 - camOffY;
+
+    for (let c of countries) {
+      if (c.isPoint) {
+        const [cx, cy] = lonLatToXY(c.center[0], c.center[1]);
+        const dist = Math.hypot(rx - cx, ry - cy);
+        if (dist < 12) return c;
+        continue;
+      }
+      for (let outline of c.outlines) {
+        if (pointInPolygon(rx, ry, outline)) return c;
+      }
+    }
+    return null;
+  }
+
+  // ─── Drawing ───
+  function drawGrid(time) {
+    ctx.save();
+
+    // Normal grid
+    const baseAlpha = 0.06 * gridIntensity;
+    ctx.strokeStyle = `rgba(0,229,255,${baseAlpha})`;
+    ctx.lineWidth = 0.5;
+
+    // Longitude lines every 30 degrees
+    for (let lon = -180; lon <= 180; lon += 30) {
+      const [x1, y1] = lonLatToXY(lon, 90);
+      const [x2, y2] = lonLatToXY(lon, -90);
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+    }
+
+    // Latitude lines every 15 degrees
+    for (let lat = -90; lat <= 90; lat += 15) {
+      const [x1, y1] = lonLatToXY(-180, lat);
+      const [x2, y2] = lonLatToXY(180, lat);
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+    }
+
+    // Scan line
+    scanLineY = (time * 0.00025 * H) % H;
+    const scanAlpha = 0.12 * gridIntensity;
+    const grad = ctx.createLinearGradient(0, scanLineY - 30, 0, scanLineY + 30);
+    grad.addColorStop(0, 'rgba(0,229,255,0)');
+    grad.addColorStop(0.5, `rgba(0,229,255,${scanAlpha})`);
+    grad.addColorStop(1, 'rgba(0,229,255,0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, scanLineY - 30, W, 60);
+
+    ctx.restore();
+  }
+
+  function drawPerspectiveGrid(intensity) {
+    if (intensity <= 0) return;
+    ctx.save();
+
+    const horizonY = H * 0.35;
+    const alpha = 0.15 * intensity;
+    ctx.strokeStyle = `rgba(0,229,255,${alpha})`;
+    ctx.lineWidth = 1;
+
+    // Horizontal lines (converging toward horizon)
+    const numH = 30;
+    for (let i = 0; i < numH; i++) {
+      const t = i / numH;
+      const y = horizonY + (H - horizonY) * (t * t);
+      const spread = 0.3 + 0.7 * t;
+      const x1 = W * 0.5 - W * spread * 0.6;
+      const x2 = W * 0.5 + W * spread * 0.6;
+      ctx.globalAlpha = alpha * (0.3 + 0.7 * t);
+      ctx.beginPath();
+      ctx.moveTo(x1, y);
+      ctx.lineTo(x2, y);
+      ctx.stroke();
+    }
+
+    // Vertical lines (converging to vanishing point)
+    const numV = 20;
+    const vanishX = W * 0.5;
+    for (let i = -numV/2; i <= numV/2; i++) {
+      const bottomX = vanishX + i * (W / numV) * 0.8;
+      ctx.globalAlpha = alpha * (1 - Math.abs(i) / (numV/2) * 0.5);
+      ctx.beginPath();
+      ctx.moveTo(vanishX, horizonY);
+      ctx.lineTo(bottomX, H);
+      ctx.stroke();
+    }
+
+    // Glow at horizon
+    const glowGrad = ctx.createRadialGradient(W/2, horizonY, 0, W/2, horizonY, W * 0.4);
+    glowGrad.addColorStop(0, `rgba(0,229,255,${0.08 * intensity})`);
+    glowGrad.addColorStop(1, 'rgba(0,229,255,0)');
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = glowGrad;
+    ctx.fillRect(0, horizonY - 100, W, 200);
+
+    ctx.restore();
+  }
+
+  function drawCountryOutline(outline, strokeColor, fillColor, glowSize, lineWidth) {
+    if (outline.length < 2) return;
+    ctx.beginPath();
+    const [sx, sy] = lonLatToXY(outline[0][0], outline[0][1]);
+    ctx.moveTo(sx, sy);
+    for (let i = 1; i < outline.length; i++) {
+      const [x, y] = lonLatToXY(outline[i][0], outline[i][1]);
+      ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+
+    if (fillColor) {
+      ctx.fillStyle = fillColor;
+      ctx.fill();
+    }
+
+    ctx.shadowColor = strokeColor;
+    ctx.shadowBlur = glowSize;
+    ctx.strokeStyle = strokeColor;
+    ctx.lineWidth = lineWidth;
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+  }
+
+  function drawCountryPoint(center, strokeColor, glowSize, size) {
+    const [cx, cy] = lonLatToXY(center[0], center[1]);
+
+    // Diamond shape
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - size);
+    ctx.lineTo(cx + size, cy);
+    ctx.lineTo(cx, cy + size);
+    ctx.lineTo(cx - size, cy);
+    ctx.closePath();
+
+    ctx.shadowColor = strokeColor;
+    ctx.shadowBlur = glowSize;
+    ctx.fillStyle = strokeColor;
+    ctx.fill();
+
+    // Outer ring
+    ctx.beginPath();
+    ctx.arc(cx, cy, size + 4, 0, Math.PI * 2);
+    ctx.strokeStyle = strokeColor;
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+  }
+
+  function drawCountries(time) {
+    for (let c of countries) {
+      let isHovered = hoveredCountry === c && !transitioning;
+      let alpha = 1;
+
+      if (transitioning && transitionCountry) {
+        const elapsed = (time - transitionStart) / 1000;
+        if (c === transitionCountry) {
+          // Flash white in phase 1
+          if (elapsed < 0.5) {
+            const flashT = elapsed / 0.5;
+            const flash = Math.sin(flashT * Math.PI);
+            const r = Math.round(0 + 255 * flash);
+            const g = Math.round(229 + (255-229) * flash);
+            const b = 255;
+            for (let outline of c.outlines) {
+              drawCountryOutline(outline, `rgb(${r},${g},${b})`, `rgba(${r},${g},${b},0.3)`, 25, 3);
+            }
+            if (c.isPoint) {
+              drawCountryPoint(c.center, `rgb(${r},${g},${b})`, 20, 8);
+            }
+            continue;
+          }
+        } else {
+          // Fade other countries
+          const elapsed2 = (time - transitionStart) / 1000;
+          alpha = Math.max(0, 1 - elapsed2 * 3);
+          if (alpha <= 0) continue;
+        }
+      }
+
+      if (c.isPoint) {
+        const color = isHovered ? `rgba(255,255,255,${alpha})` : `rgba(0,229,255,${0.8 * alpha})`;
+        const glow = isHovered ? 16 : 10;
+        drawCountryPoint(c.center, color, glow, isHovered ? 7 : 5);
+        continue;
+      }
+
+      for (let outline of c.outlines) {
+        // Background fill (very dim)
+        const bgFill = `rgba(0,229,255,${0.08 * alpha})`;
+
+        if (isHovered) {
+          drawCountryOutline(outline, `rgba(255,255,255,${alpha})`, `rgba(0,229,255,${0.15 * alpha})`, 15, 2.5);
+        } else {
+          drawCountryOutline(outline, `rgba(0,229,255,${0.7 * alpha})`, bgFill, 8, 1.5);
+        }
+      }
+    }
+  }
+
+  function drawLabel() {
+    if (!hoveredCountry || transitioning) {
+      document.getElementById('country-label').style.display = 'none';
+      return;
+    }
+
+    const label = document.getElementById('country-label');
+    label.style.display = 'block';
+
+    const offsetX = 18;
+    const offsetY = 18;
+    let lx = mouseX + offsetX;
+    let ly = mouseY + offsetY;
+
+    // Keep on screen
+    const rect = label.getBoundingClientRect();
+    if (lx + rect.width > W - 10) lx = mouseX - rect.width - offsetX;
+    if (ly + rect.height > H - 10) ly = mouseY - rect.height - offsetY;
+
+    label.style.left = lx + 'px';
+    label.style.top = ly + 'px';
+
+    label.querySelector('.kr-name').textContent = hoveredCountry.name_kr;
+    label.querySelector('.en-name').textContent = hoveredCountry.name;
+    label.querySelector('.coming-soon').textContent = hoveredCountry.available ? '' : 'COMING SOON';
+    label.querySelector('.coming-soon').style.display = hoveredCountry.available ? 'none' : 'block';
+  }
+
+  // ─── Animation Loop ───
+  function easeInOutCubic(t) {
+    return t < 0.5 ? 4*t*t*t : 1 - Math.pow(-2*t+2, 3)/2;
+  }
+
+  function updateTransition(time) {
+    if (!transitioning) return;
+
+    const elapsed = (time - transitionStart) / 1000;
+    const c = transitionCountry;
+    const [cx, cy] = lonLatToXY(c.center[0], c.center[1]);
+
+    // Phase 2: Zoom (0.5s - 2.5s)
+    if (elapsed >= 0.5 && elapsed < 2.5) {
+      const t = easeInOutCubic((elapsed - 0.5) / 2.0);
+      const finalScale = 8;
+      camScale = 1 + (finalScale - 1) * t;
+      camOffX = (W/2 - cx) * t;
+      camOffY = (H/2 - cy) * t;
+    }
+
+    // Phase 3: Grid intensifies (2.0s - 3.0s)
+    if (elapsed >= 2.0 && elapsed < 3.0) {
+      const t = (elapsed - 2.0) / 1.0;
+      gridIntensity = 1 + 4 * t;
+      perspectiveGrid = easeInOutCubic(t);
+    }
+
+    // Phase 4: CONNECTING text (3.0s - 3.5s)
+    if (elapsed >= 3.0 && elapsed < 3.5) {
+      const t = (elapsed - 3.0) / 0.5;
+      const textEl = document.getElementById('transition-text');
+      textEl.style.opacity = t;
+      const dots = '.'.repeat(Math.floor(t * 3) + 1);
+      textEl.textContent = '\u25B6 INITIALIZING DATA FEED' + dots;
+    }
+
+    // Phase 5: Fade to black (3.5s - 4.0s)
+    if (elapsed >= 3.5 && elapsed < 4.0) {
+      const t = (elapsed - 3.5) / 0.5;
+      document.getElementById('fade-overlay').style.opacity = t;
+      document.getElementById('transition-text').style.opacity = 1 - t;
+    }
+
+    // Transition complete — notify host or redirect
+    if (elapsed >= 4.0) {
+      localStorage.setItem('selectedCountry', c.id);
+      localStorage.setItem('selectedCountryName', c.name_kr);
+
+      // If running inside WKWebView (embedded in C++ app), send message
+      if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.countrySelected) {
+        window.webkit.messageHandlers.countrySelected.postMessage({
+          country: c.id,
+          name_kr: c.name_kr
+        });
+      } else {
+        // Standalone browser fallback — redirect to viewer
+        window.location.href = 'viewer.html?country=' + c.id;
+      }
+    }
+  }
+
+  function render(time) {
+    animTime = time;
+    ctx.clearRect(0, 0, W, H);
+
+    // Apply camera transform
+    ctx.save();
+    ctx.translate(W/2, H/2);
+    ctx.scale(camScale, camScale);
+    ctx.translate(-W/2 + camOffX, -H/2 + camOffY);
+
+    drawGrid(time);
+    drawCountries(time);
+
+    ctx.restore();
+
+    // Perspective grid on top (during transition)
+    if (perspectiveGrid > 0) {
+      drawPerspectiveGrid(perspectiveGrid);
+    }
+
+    // Scanline overlay (subtle CRT effect)
+    if (!transitioning) {
+      ctx.save();
+      for (let y = 0; y < H; y += 4) {
+        ctx.fillStyle = 'rgba(0,0,0,0.03)';
+        ctx.fillRect(0, y, W, 1);
+      }
+      ctx.restore();
+    }
+
+    drawLabel();
+    updateTransition(time);
+
+    // Coming soon shake & fade
+    const overlay = document.getElementById('coming-soon-overlay');
+    if (comingSoonAlpha > 0) {
+      comingSoonAlpha -= 0.015;
+      if (comingSoonAlpha < 0) comingSoonAlpha = 0;
+      overlay.style.opacity = comingSoonAlpha;
+      if (comingSoonShake > 0) {
+        comingSoonShake -= 0.5;
+        const sx = (Math.random() - 0.5) * comingSoonShake * 2;
+        const sy = (Math.random() - 0.5) * comingSoonShake * 2;
+        overlay.style.transform = `translate(calc(-50% + ${sx}px), calc(-50% + ${sy}px))`;
+      }
+    }
+
+    requestAnimationFrame(render);
+  }
+
+  // ─── Events ───
+  canvas.addEventListener('mousemove', function(e) {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    if (transitioning) return;
+
+    const c = getCountryAtPoint(e.clientX, e.clientY);
+    hoveredCountry = c;
+    canvas.style.cursor = c ? 'pointer' : 'default';
+  });
+
+  canvas.addEventListener('click', function(e) {
+    if (transitioning) return;
+
+    const c = getCountryAtPoint(e.clientX, e.clientY);
+    if (!c) return;
+
+    if (c.available) {
+      // Start transition
+      transitioning = true;
+      transitionCountry = c;
+      transitionStart = animTime;
+
+      // Hide UI
+      document.getElementById('title').style.opacity = '0';
+      document.getElementById('title').style.transition = 'opacity 0.5s';
+      document.getElementById('subtitle').style.opacity = '0';
+      document.getElementById('subtitle').style.transition = 'opacity 0.5s';
+      document.getElementById('watermark').style.opacity = '0';
+      document.getElementById('watermark').style.transition = 'opacity 0.5s';
+      document.getElementById('country-label').style.display = 'none';
+      document.getElementById('current-country').style.display = 'none';
+    } else {
+      // Coming soon flash + shake
+      comingSoonAlpha = 1;
+      comingSoonShake = 10;
+
+      // Flash the country
+      const originalHovered = hoveredCountry;
+      hoveredCountry = null;
+      setTimeout(() => { hoveredCountry = originalHovered; }, 200);
+    }
+  });
+
+  canvas.addEventListener('mouseleave', function() {
+    hoveredCountry = null;
+    canvas.style.cursor = 'default';
+  });
+
+  // ─── Current Country Badge ───
+  const storedCountry = localStorage.getItem('selectedCountry');
+  const storedName = localStorage.getItem('selectedCountryName');
+  if (storedCountry && storedName) {
+    const badge = document.getElementById('current-country');
+    badge.textContent = 'Currently: ' + storedName;
+    badge.style.display = 'block';
+  }
+
+  // ─── Start ───
+  requestAnimationFrame(render);
+
+})();
+</script>
+</body>
+</html>

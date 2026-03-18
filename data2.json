@@ -1,0 +1,174 @@
+{
+  "version": 1,
+  "title": "NEW CLUSTER",
+  "title_kr": "NEW CLUSTER",
+  "lastUpdated": "",
+  "center": {
+    "id": "cluster2_center",
+    "name": "NEW CLUSTER",
+    "name_kr": "NEW CLUSTER",
+    "summary_3d": "NEW CLUSTER"
+  },
+  "categories": [
+    {
+      "id": "cluster2_cat_0",
+      "name": "Alpha",
+      "name_kr": "Alpha",
+      "summary_3d": "Alpha",
+      "color": [
+        0.32,
+        0.38,
+        0.85
+      ],
+      "branches": [
+        {
+          "id": "cluster2_alpha_0",
+          "name": "Alpha 1",
+          "name_kr": "Alpha 1",
+          "summary_3d": "Alpha item 1",
+          "value": "",
+          "trend": "stable",
+          "score": 5
+        },
+        {
+          "id": "cluster2_alpha_1",
+          "name": "Alpha 2",
+          "name_kr": "Alpha 2",
+          "summary_3d": "Alpha item 2",
+          "value": "",
+          "trend": "stable",
+          "score": 1
+        },
+        {
+          "id": "cluster2_alpha_2",
+          "name": "Alpha 3",
+          "name_kr": "Alpha 3",
+          "summary_3d": "Alpha item 3",
+          "value": "",
+          "trend": "stable",
+          "score": 3
+        }
+      ]
+    },
+    {
+      "id": "cluster2_cat_1",
+      "name": "Beta",
+      "name_kr": "Beta",
+      "summary_3d": "Beta",
+      "color": [
+        0.44,
+        0.46,
+        0.95
+      ],
+      "branches": [
+        {
+          "id": "cluster2_beta_0",
+          "name": "Beta 1",
+          "name_kr": "Beta 1",
+          "summary_3d": "Beta item 1",
+          "value": "",
+          "trend": "stable",
+          "score": 2
+        },
+        {
+          "id": "cluster2_beta_1",
+          "name": "Beta 2",
+          "name_kr": "Beta 2",
+          "summary_3d": "Beta item 2",
+          "value": "",
+          "trend": "stable",
+          "score": 5
+        },
+        {
+          "id": "cluster2_beta_2",
+          "name": "Beta 3",
+          "name_kr": "Beta 3",
+          "summary_3d": "Beta item 3",
+          "value": "",
+          "trend": "stable",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "id": "cluster2_cat_2",
+      "name": "Gamma",
+      "name_kr": "Gamma",
+      "summary_3d": "Gamma",
+      "color": [
+        0.56,
+        0.54,
+        1
+      ],
+      "branches": [
+        {
+          "id": "cluster2_gamma_0",
+          "name": "Gamma 1",
+          "name_kr": "Gamma 1",
+          "summary_3d": "Gamma item 1",
+          "value": "",
+          "trend": "stable",
+          "score": 4
+        },
+        {
+          "id": "cluster2_gamma_1",
+          "name": "Gamma 2",
+          "name_kr": "Gamma 2",
+          "summary_3d": "Gamma item 2",
+          "value": "",
+          "trend": "stable",
+          "score": 3
+        },
+        {
+          "id": "cluster2_gamma_2",
+          "name": "Gamma 3",
+          "name_kr": "Gamma 3",
+          "summary_3d": "Gamma item 3",
+          "value": "",
+          "trend": "stable",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "id": "cluster2_cat_3",
+      "name": "Delta",
+      "name_kr": "Delta",
+      "summary_3d": "Delta",
+      "color": [
+        0.68,
+        0.62,
+        1
+      ],
+      "branches": [
+        {
+          "id": "cluster2_delta_0",
+          "name": "Delta 1",
+          "name_kr": "Delta 1",
+          "summary_3d": "Delta item 1",
+          "value": "",
+          "trend": "stable",
+          "score": 2
+        },
+        {
+          "id": "cluster2_delta_1",
+          "name": "Delta 2",
+          "name_kr": "Delta 2",
+          "summary_3d": "Delta item 2",
+          "value": "",
+          "trend": "stable",
+          "score": 3
+        },
+        {
+          "id": "cluster2_delta_2",
+          "name": "Delta 3",
+          "name_kr": "Delta 3",
+          "summary_3d": "Delta item 3",
+          "value": "",
+          "trend": "stable",
+          "score": 2
+        }
+      ]
+    }
+  ]
+}

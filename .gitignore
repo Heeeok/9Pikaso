@@ -1,0 +1,38 @@
+# App data / secrets
+.pikaso_apikeys.json
+.pikaso_presets.json
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+venv/
+.venv/
+*.egg-info/
+
+# Build artifacts
+build/
+*.o
+MathVisualizer
+test_bake
+test_font
+
+# macOS
+.DS_Store
+
+# Large media files
+*.mov
+*.wav
+
+# Third-party repos (has its own .git)
+tortoise-tts/
+
+# Large binary / doc files
+*.pdf
+
+# Logs
+logs/
+
+# IDE
+c_cpp_properties.json

@@ -1,0 +1,182 @@
+{
+  "auto_update": {
+    "economy_interval_min": 30,
+    "news_interval_min": 10
+  },
+  "branchLayout": {
+    "branchesPerParent": 6,
+    "rMax": 3.8,
+    "rMin": 1.4,
+    "spreadDeg": 26
+  },
+  "camera": {
+    "camOffsetX": 0,
+    "camOffsetY": 0,
+    "camOffsetZ": 0,
+    "exitFocusDist": 60,
+    "flyDuration": 0.85,
+    "initDist": 16,
+    "initPitch": 0.55,
+    "initYaw": 0.45,
+    "maxDist": 120,
+    "motherZoom": 45,
+    "pitchSway": 0.03,
+    "spinSpeed": 0.15
+  },
+  "clusters": [
+    {
+      "autoFetchScript": "",
+      "autoOffset": false,
+      "centerColor": [
+        1,
+        0.2,
+        0.2
+      ],
+      "dataFile": "economy.json",
+      "id": "economy",
+      "liveReload": false,
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "polygon": "auto",
+      "polygonRadius": 5,
+      "title": "ECONOMIC MAP"
+    },
+    {
+      "autoFetchScript": "fetch_news.py",
+      "autoOffset": true,
+      "centerColor": [
+        0.65,
+        0.2,
+        0.85
+      ],
+      "dataFile": "news.json",
+      "id": "news",
+      "liveReload": true,
+      "offset": "auto",
+      "polygon": "auto",
+      "polygonRadius": 5,
+      "title": "NEWS MAP"
+    },
+    {
+      "autoFetchScript": "",
+      "autoOffset": true,
+      "centerColor": [
+        0.5,
+        0.5,
+        1
+      ],
+      "dataFile": "data2.json",
+      "id": "cluster2",
+      "liveReload": false,
+      "offset": "auto",
+      "polygon": "auto",
+      "polygonRadius": 5,
+      "title": "NEW CLUSTER"
+    }
+  ],
+  "ecos_api_key": "",
+  "fred_api_key": "d5ad3a6ea3ae3377ba3be83811e92c92",
+  "groupTitle": "EPSTEIN NETWORK",
+  "highlight": {
+    "alpha": 0.28,
+    "enabled": true,
+    "endFwdOffset": 0.01,
+    "endUpOffset": 0.03,
+    "startFwdOffset": 0.02
+  },
+  "labels": {
+    "baseScaleMax": 0.22,
+    "baseScaleMin": 0.09,
+    "baseScaleMul": 1,
+    "branchScaleMax": 0.14,
+    "branchScaleMin": 0.055,
+    "branchScaleMul": 0.62
+  },
+  "layout": {
+    "polygon": "auto",
+    "polygonRadius": 5,
+    "rMax": 3.8,
+    "rMin": 1.4,
+    "spreadDeg": 26
+  },
+  "nodeNames": {
+    "0": "INFLUENCE",
+    "1": "CONNECTIONS",
+    "10": "ISLAND",
+    "11": "DOCUMENTS",
+    "12": "CLIENTELE",
+    "13": "ACQUAINTANCES",
+    "14": "SOCIAL CIRCLE",
+    "15": "LITIGATION",
+    "16": "SUPPORTERS",
+    "17": "ENEMIES",
+    "18": "FUNDING",
+    "19": "ACCOUNTS",
+    "2": "PARTNERS",
+    "20": "TRANSACTIONS",
+    "21": "INVESTMENTS",
+    "22": "CHARITIES",
+    "23": "EXPOSURES",
+    "24": "INVESTIGATIONS",
+    "25": "ALLEGATIONS",
+    "26": "TESTIMONIES",
+    "27": "REVELATIONS",
+    "28": "RUMORS",
+    "29": "NETWORKS",
+    "3": "FINANCES",
+    "30": "EX-ASSOCIATES",
+    "31": "DOCUMENTARY",
+    "32": "DEPTH CHART",
+    "33": "RESEARCH",
+    "34": "RESPONSE",
+    "35": "PUBLIC IMAGE",
+    "4": "SCANDALS",
+    "5": "EPSTEIN",
+    "6": "POWER PLAY",
+    "7": "MEDIA LINK",
+    "8": "POLITICAL",
+    "9": "SEX TRAFFICK"
+  },
+  "skipIntroWave": true,
+  "version": 1,
+  "viewPresets": {
+    "1": {
+      "dist": 16,
+      "note": "경제 맵 기본",
+      "pitch": 0.55,
+      "viewMode": 0,
+      "yaw": 0.45
+    },
+    "2": {
+      "dist": 28,
+      "note": "양쪽 클러스터 전체",
+      "pitch": 0.35,
+      "viewMode": 0,
+      "yaw": 1.2
+    },
+    "3": {
+      "dist": 12,
+      "note": "탑다운 근접",
+      "pitch": 0.8,
+      "viewMode": 0,
+      "yaw": 0
+    },
+    "4": {
+      "dist": 10,
+      "note": "사이드 뷰",
+      "pitch": 0,
+      "viewMode": 1,
+      "yaw": 0.45
+    },
+    "D": {
+      "dist": 16,
+      "note": "초기 경제맵 시점",
+      "pitch": 0.55,
+      "viewMode": 0,
+      "yaw": 0.45
+    }
+  }
+}
